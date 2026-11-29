@@ -12,7 +12,7 @@
                 <div>
                     <div class="flex flex-wrap items-center gap-3">
                         <h2 class="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">{{ $order->number }}</h2>
-                        <span class="inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold ring-1 ring-inset {{ $order->statusColor() }}">
+                        <span class="inline-flex items-center whitespace-nowrap rounded-full px-3 py-1 text-xs font-semibold ring-1 ring-inset {{ $order->statusColor() }}">
                             {{ __($order->statusLabel()) }}
                         </span>
                     </div>

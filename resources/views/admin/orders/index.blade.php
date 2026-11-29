@@ -106,7 +106,7 @@
                                             @method('PATCH')
                                             <select name="status" onchange="this.form.submit()"
                                                     aria-label="{{ __('Update status') }}"
-                                                    class="cursor-pointer rounded-full border-0 py-1.5 ps-3 pe-8 text-xs font-semibold ring-1 ring-inset transition focus:ring-2 focus:ring-indigo-500 {{ $order->statusColor() }}">
+                                                    class="cursor-pointer whitespace-nowrap rounded-full border-0 py-1.5 ps-3 pe-8 text-xs font-semibold ring-1 ring-inset transition focus:ring-2 focus:ring-indigo-500 [&>option]:bg-white [&>option]:text-slate-700 dark:[&>option]:bg-slate-900 dark:[&>option]:text-slate-200 {{ $order->statusColor() }}">
                                                 @foreach ($statuses as $value => $label)
                                                     <option value="{{ $value }}" @selected($order->status === $value)>{{ __($label) }}</option>
                                                 @endforeach

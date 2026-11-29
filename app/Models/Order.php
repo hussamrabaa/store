@@ -88,12 +88,12 @@ class Order extends Model
     public function statusColor(): string
     {
         return match ($this->status) {
-            self::STATUS_PENDING => 'bg-amber-50 text-amber-700 ring-amber-600/20 dark:bg-amber-500/10 dark:text-amber-300 dark:ring-amber-400/30',
-            self::STATUS_PROCESSING => 'bg-sky-50 text-sky-700 ring-sky-600/20 dark:bg-sky-500/10 dark:text-sky-300 dark:ring-sky-400/30',
-            self::STATUS_SHIPPED => 'bg-indigo-50 text-indigo-700 ring-indigo-600/20 dark:bg-indigo-500/10 dark:text-indigo-300 dark:ring-indigo-400/30',
-            self::STATUS_DELIVERED => 'bg-emerald-50 text-emerald-700 ring-emerald-600/20 dark:bg-emerald-500/10 dark:text-emerald-300 dark:ring-emerald-400/30',
-            self::STATUS_CANCELLED => 'bg-red-50 text-red-700 ring-red-600/20 dark:bg-red-500/10 dark:text-red-300 dark:ring-red-400/30',
-            default => 'bg-slate-50 text-slate-700 ring-slate-600/20 dark:bg-slate-500/10 dark:text-slate-300 dark:ring-slate-400/30',
+            self::STATUS_PENDING => 'bg-amber-100 text-amber-800 ring-amber-600/20 dark:bg-amber-400/20 dark:text-amber-300 dark:ring-amber-400/30',
+            self::STATUS_PROCESSING => 'bg-sky-100 text-sky-800 ring-sky-600/20 dark:bg-sky-400/20 dark:text-sky-300 dark:ring-sky-400/30',
+            self::STATUS_SHIPPED => 'bg-indigo-100 text-indigo-800 ring-indigo-600/20 dark:bg-indigo-400/20 dark:text-indigo-300 dark:ring-indigo-400/30',
+            self::STATUS_DELIVERED => 'bg-emerald-100 text-emerald-800 ring-emerald-600/20 dark:bg-emerald-400/20 dark:text-emerald-300 dark:ring-emerald-400/30',
+            self::STATUS_CANCELLED => 'bg-red-100 text-red-800 ring-red-600/20 dark:bg-red-400/20 dark:text-red-300 dark:ring-red-400/30',
+            default => 'bg-slate-100 text-slate-800 ring-slate-600/20 dark:bg-slate-400/20 dark:text-slate-300 dark:ring-slate-400/30',
         };
     }
 }
