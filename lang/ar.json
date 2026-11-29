@@ -346,5 +346,15 @@
     "User updated successfully.": "تم تحديث المستخدم بنجاح.",
     "Role updated successfully.": "تم تحديث الدور بنجاح.",
     "You cannot delete your own account.": "لا يمكنك حذف حسابك الخاص.",
-    "User deleted successfully.": "تم حذف المستخدم بنجاح."
+    "User deleted successfully.": "تم حذف المستخدم بنجاح.",
+    "Page not found": "الصفحة غير موجودة",
+    "We can't find that page": "لا يمكننا العثور على هذه الصفحة",
+    "Sorry, we couldn't find the page you're looking for. It may have been moved, renamed, or removed.": "عذرًا، لم نتمكن من العثور على الصفحة التي تبحث عنها. ربما تم نقلها أو إعادة تسميتها أو إزالتها.",
+    "Popular pages": "صفحات شائعة",
+    "Browse every piece in our collection.": "تصفّح كل قطعة في مجموعتنا.",
+    "Our promise, quality, and what makes us different.": "وعدنا وجودتنا وما يميزنا.",
+    "Learn more": "اعرف المزيد",
+    "Need help finding something? We are here for you.": "هل تحتاج مساعدة في العثور على شيء ما؟ نحن هنا لخدمتك.",
+    "Show password": "إظهار كلمة المرور",
+    "Hide password": "إخفاء كلمة المرور"
 }
