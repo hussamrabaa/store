@@ -32,14 +32,14 @@ class UserController extends Controller
         if ($request->user()->is($user) && $data['role'] !== $user->role) {
             return redirect()
                 ->route('admin.users.index')
-                ->with('error', 'You cannot change your own role.');
+                ->with('error', __('You cannot change your own role.'));
         }
 
         $user->update($data);
 
         return redirect()
             ->route('admin.users.index')
-            ->with('success', 'User updated successfully.');
+            ->with('success', __('User updated successfully.'));
     }
 
     public function updateRole(Request $request, User $user)
@@ -51,14 +51,14 @@ class UserController extends Controller
         if ($request->user()->is($user)) {
             return redirect()
                 ->route('admin.users.index')
-                ->with('error', 'You cannot change your own role.');
+                ->with('error', __('You cannot change your own role.'));
         }
 
         $user->update(['role' => $data['role']]);
 
         return redirect()
             ->route('admin.users.index')
-            ->with('success', 'Role updated successfully.');
+            ->with('success', __('Role updated successfully.'));
     }
 
     public function destroy(Request $request, User $user)
@@ -66,13 +66,13 @@ class UserController extends Controller
         if ($request->user()->is($user)) {
             return redirect()
                 ->route('admin.users.index')
-                ->with('error', 'You cannot delete your own account.');
+                ->with('error', __('You cannot delete your own account.'));
         }
 
         $user->delete();
 
         return redirect()
             ->route('admin.users.index')
-            ->with('success', 'User deleted successfully.');
+            ->with('success', __('User deleted successfully.'));
     }
 }

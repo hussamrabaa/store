@@ -35,4 +35,11 @@ return [
         ],
     ],
 
+    'translator' => [
+        'providers' => array_values(array_filter(explode(',', (string) env('TRANSLATOR_PROVIDERS', 'google,mymemory')))),
+        'google_endpoint' => env('TRANSLATOR_GOOGLE_ENDPOINT', 'https://translate.googleapis.com/translate_a/single'),
+        'mymemory_endpoint' => env('TRANSLATOR_MYMEMORY_ENDPOINT', 'https://api.mymemory.translated.net/get'),
+        'timeout' => (int) env('TRANSLATOR_TIMEOUT', 10),
+    ],
+
 ];

@@ -35,6 +35,15 @@
                 </div>
             @endif
 
+            @if (session('warning'))
+                <div class="flex items-center gap-2 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm font-medium text-amber-800 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-300">
+                    <svg class="h-5 w-5 text-amber-500" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
+                    </svg>
+                    {{ session('warning') }}
+                </div>
+            @endif
+
             <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
                 <div class="overflow-x-auto">
                     <table class="min-w-full divide-y divide-slate-100 dark:divide-slate-800">
@@ -62,11 +71,25 @@
                                             </span>
                                         @endif
                                     </td>
-                                    <td class="px-6 py-4 font-semibold text-slate-900 dark:text-white">{{ $product->name }}</td>
+                                    <td class="px-6 py-4">
+                                        <div class="font-semibold text-slate-900 dark:text-white">{{ $product->name }}</div>
+                                        @php($otherName = app()->getLocale() === 'ar' ? $product->name_en : $product->name_ar)
+                                        @if (filled($otherName))
+                                            <div class="mt-0.5 text-xs text-slate-400 dark:text-slate-500" dir="{{ app()->getLocale() === 'ar' ? 'ltr' : 'rtl' }}">{{ $otherName }}</div>
+                                        @endif
+                                    </td>
                                     <td class="px-6 py-4 text-slate-700 dark:text-slate-300">${{ number_format((float) $product->price, 2) }}</td>
                                     <td class="px-6 py-4 text-slate-500 dark:text-slate-400">{{ $product->user?->name }}</td>
                                     <td class="px-6 py-4">
                                         <div class="flex items-center justify-end gap-2">
+                                            <form method="POST" action="{{ route('admin.products.retranslate', $product) }}"
+                                                  onsubmit="return confirm('{{ addslashes(__('Re-translate this product?')) }}');">
+                                                @csrf
+                                                <input type="hidden" name="from" value="{{ filled($product->name_en) ? 'en' : 'ar' }}">
+                                                <button type="submit" class="rounded-lg px-3 py-1.5 text-sm font-semibold text-violet-600 transition hover:bg-violet-50 dark:text-violet-400 dark:hover:bg-violet-500/10">
+                                                    {{ __('Re-translate') }}
+                                                </button>
+                                            </form>
                                             <a href="{{ route('admin.products.edit', $product) }}"
                                                class="rounded-lg px-3 py-1.5 text-sm font-semibold text-indigo-600 transition hover:bg-indigo-50 dark:text-indigo-400 dark:hover:bg-indigo-500/10">{{ __('Edit') }}</a>
                                             <form method="POST" action="{{ route('admin.products.destroy', $product) }}"

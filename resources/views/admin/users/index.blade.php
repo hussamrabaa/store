@@ -56,7 +56,7 @@
                                         @if ($user->id === Auth::id())
                                             <span class="inline-flex items-center gap-1.5 rounded-full bg-indigo-100 px-2.5 py-1 text-xs font-semibold text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300">
                                                 <span class="h-1.5 w-1.5 rounded-full bg-indigo-500"></span>
-                                                {{ ucfirst($user->role) }}
+                                                {{ __(ucfirst($user->role)) }}
                                                 <span class="font-normal text-indigo-500 dark:text-indigo-400">({{ __('You') }})</span>
                                             </span>
                                         @else
@@ -67,7 +67,7 @@
                                                         aria-label="{{ __('Change role') }}"
                                                         class="rounded-lg border-slate-300 bg-white py-1.5 ps-3 pe-8 text-xs font-semibold text-slate-700 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200">
                                                     @foreach (['admin', 'editor', 'user'] as $role)
-                                                        <option value="{{ $role }}" @selected($user->role === $role)>{{ ucfirst($role) }}</option>
+                                                        <option value="{{ $role }}" @selected($user->role === $role)>{{ __(ucfirst($role)) }}</option>
                                                     @endforeach
                                                 </select>
                                             </form>

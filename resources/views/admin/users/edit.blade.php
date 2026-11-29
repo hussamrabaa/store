@@ -33,7 +33,7 @@
                                 class="mt-1.5 block w-full border-slate-300 bg-white text-slate-900 focus:border-indigo-500 focus:ring-indigo-500 rounded-xl shadow-sm dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100">
                             @foreach (['admin', 'editor', 'user'] as $role)
                                 <option value="{{ $role }}" @selected(old('role', $user->role) === $role)>
-                                    {{ ucfirst($role) }}
+                                    {{ __(ucfirst($role)) }}
                                 </option>
                             @endforeach
                         </select>

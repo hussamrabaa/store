@@ -39,9 +39,30 @@ class DatabaseSeeder extends Seeder
         ]);
 
         $samples = [
-            ['name' => 'Classic Tee', 'description' => 'A comfortable everyday t-shirt.', 'price' => 19.99, 'file' => 'shirt2.png'],
-            ['name' => 'Summer Shirt', 'description' => 'Lightweight shirt for warm days.', 'price' => 24.50, 'file' => 'shirt3.png'],
-            ['name' => 'Premium Tee', 'description' => 'Soft premium cotton t-shirt.', 'price' => 29.00, 'file' => 'shirt4.png'],
+            [
+                'name_en' => 'Classic Tee',
+                'name_ar' => 'تي شيرت كلاسيكي',
+                'description_en' => 'A comfortable everyday t-shirt.',
+                'description_ar' => 'تي شيرت مريح لكل يوم.',
+                'price' => 19.99,
+                'file' => 'shirt2.png',
+            ],
+            [
+                'name_en' => 'Summer Shirt',
+                'name_ar' => 'قميص صيفي',
+                'description_en' => 'Lightweight shirt for warm days.',
+                'description_ar' => 'قميص خفيف للأيام الدافئة.',
+                'price' => 24.50,
+                'file' => 'shirt3.png',
+            ],
+            [
+                'name_en' => 'Premium Tee',
+                'name_ar' => 'تي شيرت فاخر',
+                'description_en' => 'Soft premium cotton t-shirt.',
+                'description_ar' => 'تي شيرت قطني فاخر وناعم.',
+                'price' => 29.00,
+                'file' => 'shirt4.png',
+            ],
         ];
 
         foreach ($samples as $sample) {
@@ -52,8 +73,10 @@ class DatabaseSeeder extends Seeder
                 Storage::disk('uploads')->put($path, file_get_contents($source));
 
                 Product::create([
-                    'name' => $sample['name'],
-                    'description' => $sample['description'],
+                    'name_en' => $sample['name_en'],
+                    'name_ar' => $sample['name_ar'],
+                    'description_en' => $sample['description_en'],
+                    'description_ar' => $sample['description_ar'],
                     'price' => $sample['price'],
                     'image' => $path,
                     'user_id' => $admin->id,

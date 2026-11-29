@@ -198,7 +198,7 @@
                         <div class="relative mx-auto max-w-md lg:max-w-lg">
                             <div class="absolute -inset-4 rounded-[2rem] bg-gradient-to-tr from-indigo-500/20 via-violet-500/10 to-sky-400/20 blur-2xl"></div>
                             <div class="relative overflow-hidden rounded-[1.75rem] border border-white/60 bg-white p-2 shadow-2xl shadow-slate-900/10 dark:border-slate-800 dark:bg-slate-900 dark:shadow-black/40">
-                                <img src="{{ asset('images/hero-img.png') }}" alt="Featured collection"
+                                <img src="{{ asset('images/hero-img.png') }}" alt="{{ __('Featured collection') }}"
                                      class="h-[26rem] w-full rounded-[1.35rem] object-cover sm:h-[30rem]">
                             </div>
 

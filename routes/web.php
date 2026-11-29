@@ -33,6 +33,7 @@ Route::middleware('auth')->group(function () {
 
     Route::middleware('role:admin,editor')->prefix('admin')->name('admin.')->group(function () {
         Route::resource('products', AdminProductController::class)->except(['show']);
+        Route::post('products/{product}/retranslate', [AdminProductController::class, 'retranslate'])->name('products.retranslate');
         Route::get('orders', [OrderController::class, 'index'])->name('orders.index');
         Route::get('orders/{order}', [OrderController::class, 'show'])->name('orders.show');
         Route::patch('orders/{order}/status', [OrderController::class, 'updateStatus'])->name('orders.status');
