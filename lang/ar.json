@@ -384,5 +384,19 @@
     "Edit information": "تعديل المعلومات",
     "Latest:": "الأحدث:",
     "My account": "حسابي",
-    "You must be logged in to place an order.": "يجب تسجيل الدخول لإتمام الطلب."
+    "You must be logged in to place an order.": "يجب تسجيل الدخول لإتمام الطلب.",
+    "Site settings": "إعدادات الموقع",
+    "Appearance": "المظهر",
+    "Light": "فاتح",
+    "Dark": "داكن",
+    "Language": "اللغة",
+    "Arabic": "العربية",
+    "Effects": "المؤثرات",
+    "Tilt effect": "تأثير الميلان",
+    "Tilt your phone to move the background.": "حرّك هاتفك لتحريك الخلفية.",
+    "Permission needed to use tilt. Check your device settings.": "تتطلب هذه الميزة إذناً. تحقّق من إعدادات جهازك.",
+    "Available on phones.": "متاح على الهواتف.",
+    "On": "تشغيل",
+    "Off": "إيقاف",
+    "Current": "الحالي"
 }

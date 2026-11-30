@@ -83,9 +83,8 @@
                 </div>
 
                 <div class="flex items-center gap-2">
+                    <x-site-settings />
                     <x-cart-preview />
-                    <x-theme-toggle />
-                    <x-locale-switcher />
                 </div>
             </nav>
         </header>

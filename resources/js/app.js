@@ -1,7 +1,10 @@
 import Alpine from 'alpinejs';
 import './cart';
+import { registerSiteSettings } from './site-settings';
 
 window.Alpine = Alpine;
+
+registerSiteSettings(Alpine);
 
 Alpine.start();
 

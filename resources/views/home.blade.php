@@ -73,9 +73,7 @@
                 </div>
 
                 <div class="hidden items-center gap-2 md:flex">
-                    <x-theme-toggle />
-                    <x-locale-switcher />
-
+                    <x-site-settings />
                     <x-cart-preview />
                     @auth
                         <x-storefront-account-menu />
@@ -107,10 +105,7 @@
                     <a href="{{ route('cart.index') }}" @click="open = false" class="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800">{{ __('Cart') }}</a>
                 </div>
 
-                <div class="mt-4 flex items-center gap-2">
-                    <x-theme-toggle />
-                    <x-locale-switcher />
-                </div>
+                <x-site-settings variant="mobile" />
 
                 <div class="mt-4 flex flex-col gap-2 border-t border-slate-200 pt-4 dark:border-slate-800">
                     @auth

@@ -147,6 +147,16 @@ export function initBackgroundScene(selector = '#bg-scene') {
         window.addEventListener('deviceorientation', onDeviceOrientation, { passive: true });
     };
 
+    const disableTilt = () => {
+        if (!tiltEnabled) return;
+        tiltEnabled = false;
+        window.removeEventListener('deviceorientation', onDeviceOrientation);
+        // Reset parallax back to neutral.
+        pointer.targetX = 0;
+        pointer.targetY = 0;
+        tiltBaseline = null;
+    };
+
     const resetTiltBaseline = () => {
         tiltBaseline = null;
     };
@@ -167,13 +177,55 @@ export function initBackgroundScene(selector = '#bg-scene') {
         }
     };
 
+    // User-controlled enable/disable (must be called within a user gesture on iOS).
+    const setTiltEnabled = (value) => {
+        if (!value) {
+            disableTilt();
+            return Promise.resolve(false);
+        }
+
+        if (!isMobile || typeof window.DeviceOrientationEvent === 'undefined' || prefersReducedMotion) {
+            disableTilt();
+            return Promise.resolve(false);
+        }
+
+        if (typeof DeviceOrientationEvent.requestPermission === 'function') {
+            return DeviceOrientationEvent.requestPermission()
+                .then((state) => {
+                    if (state === 'granted') {
+                        enableTilt();
+                        return true;
+                    }
+                    disableTilt();
+                    return false;
+                })
+                .catch(() => {
+                    disableTilt();
+                    return false;
+                });
+        }
+
+        enableTilt();
+        return Promise.resolve(true);
+    };
+
+    const readTiltPreference = () => {
+        try {
+            return localStorage.getItem('tilt') !== 'off';
+        } catch (e) {
+            return true;
+        }
+    };
+
     if (!prefersReducedMotion) {
         if (isMobile && typeof window.DeviceOrientationEvent !== 'undefined') {
             // iOS requires a user gesture before orientation events are available.
             if (typeof DeviceOrientationEvent.requestPermission === 'function') {
-                window.addEventListener('touchend', requestTiltPermission, { passive: true });
-                window.addEventListener('click', requestTiltPermission);
-            } else {
+                if (readTiltPreference()) {
+                    window.addEventListener('touchend', requestTiltPermission, { passive: true });
+                    window.addEventListener('click', requestTiltPermission);
+                }
+            } else if (readTiltPreference()) {
                 enableTilt();
             }
 
@@ -244,7 +296,16 @@ export function initBackgroundScene(selector = '#bg-scene') {
 
     document.addEventListener('visibilitychange', onVisibilityChange);
 
+    // Expose tilt control for the site-settings panel.
+    const tiltController = {
+        setEnabled: setTiltEnabled,
+        isEnabled: () => tiltEnabled,
+        isSupported: () => isMobile && typeof window.DeviceOrientationEvent !== 'undefined' && !prefersReducedMotion,
+    };
+    window.storefrontTilt = tiltController;
+
     return {
+        tilt: tiltController,
         destroy() {
             if (frameId) cancelAnimationFrame(frameId);
             document.removeEventListener('visibilitychange', onVisibilityChange);
@@ -261,6 +322,9 @@ export function initBackgroundScene(selector = '#bg-scene') {
             meshMaterial.dispose();
             renderer.dispose();
             renderer.domElement.remove();
+            if (window.storefrontTilt === tiltController) {
+                window.storefrontTilt = null;
+            }
         },
     };
 }
