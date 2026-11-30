@@ -9,6 +9,7 @@ use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\Rule;
 
 class ProductController extends Controller
 {
@@ -137,6 +138,7 @@ class ProductController extends Controller
             'description_en' => ['nullable', 'string', 'required_without:description_ar'],
             'description_ar' => ['nullable', 'string', 'required_without:description_en'],
             'price' => ['required', 'numeric', 'min:0'],
+            'status' => ['required', Rule::in(array_keys(Product::STATUSES))],
             'image' => [$imageRequired ? 'required' : 'nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
         ];
     }

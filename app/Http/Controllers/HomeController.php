@@ -8,7 +8,7 @@ class HomeController extends Controller
 {
     public function index()
     {
-        $products = Product::latest()->get();
+        $products = Product::public()->latest()->get();
 
         return view('home', compact('products'));
     }

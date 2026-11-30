@@ -33,7 +33,7 @@ class CheckoutController extends Controller
         $items = collect(json_decode($data['items'], true) ?: [])
             ->filter(fn ($item) => is_array($item) && isset($item['id'], $item['qty']) && (int) $item['qty'] > 0)
             ->map(function ($item) {
-                $product = Product::find($item['id']);
+                $product = Product::public()->find($item['id']);
 
                 if (! $product) {
                     return null;

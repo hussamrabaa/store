@@ -356,5 +356,10 @@
     "Learn more": "اعرف المزيد",
     "Need help finding something? We are here for you.": "هل تحتاج مساعدة في العثور على شيء ما؟ نحن هنا لخدمتك.",
     "Show password": "إظهار كلمة المرور",
-    "Hide password": "إخفاء كلمة المرور"
+    "Hide password": "إخفاء كلمة المرور",
+    "Public": "عام",
+    "Private": "خاص",
+    "Draft": "مسودة",
+    "Visibility": "الظهور",
+    "Public products are visible in the store. Private and draft products are hidden.": "المنتجات العامة تظهر في المتجر. المنتجات الخاصة والمسودات مخفية."
 }

@@ -96,6 +96,18 @@
         </div>
 
         <div>
+            <x-input-label for="status" :value="__('Visibility')" />
+            <select id="status" name="status" required
+                    class="mt-1.5 block w-full border-slate-300 bg-white text-slate-900 focus:border-indigo-500 focus:ring-indigo-500 rounded-xl shadow-sm dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100">
+                @foreach (\App\Models\Product::STATUSES as $value => $label)
+                    <option value="{{ $value }}" @selected(old('status', $product->status ?? \App\Models\Product::STATUS_PUBLIC) === $value)>{{ __($label) }}</option>
+                @endforeach
+            </select>
+            <p class="mt-1.5 text-xs text-slate-500 dark:text-slate-400">{{ __('Public products are visible in the store. Private and draft products are hidden.') }}</p>
+            <x-input-error :messages="$errors->get('status')" class="mt-2" />
+        </div>
+
+        <div>
             <x-input-label for="image" :value="__('Image')" />
             @isset($product)
                 @if ($product->image)

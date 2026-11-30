@@ -8,14 +8,17 @@ class ProductController extends Controller
 {
     public function index()
     {
-        $products = Product::latest()->get();
+        $products = Product::public()->latest()->get();
 
         return view('products.index', compact('products'));
     }
 
     public function show(Product $product)
     {
-        $related = Product::whereKeyNot($product->getKey())
+        abort_unless($product->isPublic(), 404);
+
+        $related = Product::public()
+            ->whereKeyNot($product->getKey())
             ->latest()
             ->take(3)
             ->get();

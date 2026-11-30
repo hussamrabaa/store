@@ -2,16 +2,31 @@
 
 namespace App\Models;
 
+use Database\Factories\ProductFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-#[Fillable(['name_en', 'name_ar', 'description_en', 'description_ar', 'price', 'image', 'user_id'])]
+#[Fillable(['name_en', 'name_ar', 'description_en', 'description_ar', 'price', 'image', 'user_id', 'status'])]
 class Product extends Model
 {
+    /** @use HasFactory<ProductFactory> */
     use HasFactory;
+
+    public const STATUS_PUBLIC = 'public';
+
+    public const STATUS_PRIVATE = 'private';
+
+    public const STATUS_DRAFT = 'draft';
+
+    public const STATUSES = [
+        self::STATUS_PUBLIC => 'Public',
+        self::STATUS_PRIVATE => 'Private',
+        self::STATUS_DRAFT => 'Draft',
+    ];
 
     /**
      * Get the attributes that should be cast.
@@ -68,5 +83,33 @@ class Product extends Model
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+
+    /**
+     * Limit the query to products visible on the storefront.
+     */
+    public function scopePublic(Builder $query): Builder
+    {
+        return $query->where('status', self::STATUS_PUBLIC);
+    }
+
+    public function isPublic(): bool
+    {
+        return $this->status === self::STATUS_PUBLIC;
+    }
+
+    public function statusLabel(): string
+    {
+        return self::STATUSES[$this->status] ?? ucfirst((string) $this->status);
+    }
+
+    public function statusColor(): string
+    {
+        return match ($this->status) {
+            self::STATUS_PUBLIC => 'bg-emerald-100 text-emerald-800 ring-emerald-600/20 dark:bg-emerald-400/20 dark:text-emerald-300 dark:ring-emerald-400/30',
+            self::STATUS_PRIVATE => 'bg-slate-100 text-slate-800 ring-slate-600/20 dark:bg-slate-400/20 dark:text-slate-300 dark:ring-slate-400/30',
+            self::STATUS_DRAFT => 'bg-amber-100 text-amber-800 ring-amber-600/20 dark:bg-amber-400/20 dark:text-amber-300 dark:ring-amber-400/30',
+            default => 'bg-slate-100 text-slate-800 ring-slate-600/20 dark:bg-slate-400/20 dark:text-slate-300 dark:ring-slate-400/30',
+        };
     }
 }
