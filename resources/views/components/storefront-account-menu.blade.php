@@ -10,7 +10,7 @@
 
 <x-dropdown align="right" width="48">
     <x-slot name="trigger">
-        <button type="button" class="inline-flex items-center gap-2.5 rounded-xl px-2 py-1.5 text-sm font-medium text-slate-600 transition hover:bg-slate-100 focus:outline-none dark:text-slate-300 dark:hover:bg-slate-800">
+        <button type="button" class="inline-flex min-h-[44px] items-center gap-2.5 rounded-xl px-2 py-1.5 text-sm font-medium text-slate-600 transition hover:bg-slate-100 focus:outline-none dark:text-slate-300 dark:hover:bg-slate-800">
             <span class="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-indigo-500 to-violet-500 text-xs font-bold uppercase text-white shadow-sm">
                 {{ \Illuminate\Support\Str::of($user->name)->substr(0, 1) }}
             </span>

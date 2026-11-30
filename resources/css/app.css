@@ -7,15 +7,132 @@
         display: none !important;
     }
 
+    /* ---- Responsive baseline: no horizontal scroll on any phone (min 320px) ---- */
+    *,
+    ::before,
+    ::after {
+        box-sizing: border-box;
+        /* Prevent flex/grid children from forcing horizontal overflow; .min-w-* utilities still win. */
+        min-width: 0;
+    }
+
     html {
         color-scheme: light;
+        /* Stop iOS Safari / Android from inflating font size on rotate. */
+        -webkit-text-size-adjust: 100%;
+        /* No horizontal page scrolling on narrow phones. */
+        overflow-x: clip;
+        /* Keep safe-area values reusable. */
+        --safe-top: env(safe-area-inset-top, 0px);
+        --safe-right: env(safe-area-inset-right, 0px);
+        --safe-bottom: env(safe-area-inset-bottom, 0px);
+        --safe-left: env(safe-area-inset-left, 0px);
+        /* Clear sticky header when jumping to anchors. */
+        scroll-padding-top: calc(4rem + var(--safe-top));
     }
 
     html.dark {
         color-scheme: dark;
     }
 
+    body {
+        overflow-x: clip;
+        /* Respect notches / rounded corners on phones with viewport-fit=cover. */
+        padding-left: var(--safe-left);
+        padding-right: var(--safe-right);
+        padding-bottom: var(--safe-bottom);
+    }
+
+    /* Media never overflows its container on small screens. */
+    img,
+    svg,
+    video,
+    canvas,
+    iframe {
+        max-width: 100%;
+    }
+
+    img,
+    video {
+        height: auto;
+    }
+
+    /* Long strings (emails, order numbers, addresses) wrap instead of forcing width. */
+    p,
+    li,
+    td,
+    th,
+    dt,
+    dd,
+    a,
+    code,
+    kbd,
+    samp,
+    pre,
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        overflow-wrap: break-word;
+    }
+
+    /* Safe-area helpers for fixed/sticky elements. */
+    .safe-top {
+        padding-top: var(--safe-top);
+    }
+
+    .safe-bottom {
+        padding-bottom: var(--safe-bottom);
+    }
+
+    .safe-x {
+        padding-inline-start: var(--safe-left);
+        padding-inline-end: var(--safe-right);
+    }
+
+    /* Wrap long tokens anywhere. */
+    .break-anywhere {
+        overflow-wrap: anywhere;
+        word-break: break-word;
+    }
+
+    /* Minimum comfortable tap target (Apple HIG / WCAG 2.2 AA = 44px). */
+    .tap-44 {
+        min-height: 44px;
+        min-width: 44px;
+    }
+
+    /* Better touch handling; keep zoom allowed. */
+    a,
+    button,
+    [role="switch"],
+    input,
+    select,
+    textarea,
+    label,
+    summary {
+        touch-action: manipulation;
+    }
+
+    :where(a, button, [role="switch"], input, select, textarea):focus-visible {
+        outline: 2px solid rgb(99 102 241);
+        outline-offset: 2px;
+    }
+
     [dir="rtl"] body {
         font-family: 'Cairo', 'Figtree', ui-sans-serif, system-ui, sans-serif;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        *,
+        ::before,
+        ::after {
+            animation-duration: 0.001ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.001ms !important;
+            scroll-behavior: auto !important;
+        }
     }
 }

@@ -11,7 +11,7 @@
     {{-- Appearance --}}
     <div class="mb-4">
         <p class="mb-1.5 text-sm font-semibold text-slate-900 dark:text-white">{{ __('Appearance') }}</p>
-        <div class="grid grid-cols-2 gap-1.5">
+        <div class="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
             <button type="button"
                     @click="setTheme('light')"
                     :aria-pressed="theme === 'light'"
@@ -34,7 +34,7 @@
     {{-- Language --}}
     <div class="mb-4">
         <p class="mb-1.5 text-sm font-semibold text-slate-900 dark:text-white">{{ __('Language') }}</p>
-        <div class="grid grid-cols-2 gap-1.5">
+        <div class="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
             <a href="{{ route('locale.switch', 'en') }}"
                :aria-pressed="{{ $currentLocale === 'en' ? 'true' : 'false' }}"
                class="inline-flex items-center justify-center rounded-lg px-3 py-2 text-sm font-semibold transition {{ $currentLocale === 'en' ? $activeClass : $inactiveClass }}">English</a>
@@ -55,10 +55,14 @@
                     role="switch"
                     :aria-checked="tilt"
                     @click="toggleTilt()"
-                    :class="tilt ? 'bg-indigo-600' : 'bg-slate-300 dark:bg-slate-600'"
-                    class="relative h-6 w-11 shrink-0 rounded-full transition">
-                <span class="absolute top-0.5 start-0.5 h-5 w-5 rounded-full bg-white shadow transition"
-                      :class="tilt ? 'translate-x-5 rtl:-translate-x-5' : 'translate-x-0'"></span>
+                    :aria-label="@js(__('Tilt effect'))"
+                    style="touch-action: manipulation;"
+                    class="relative inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center">
+                <span :class="tilt ? 'bg-indigo-600' : 'bg-slate-300 dark:bg-slate-600'"
+                      class="relative h-6 w-11 rounded-full transition">
+                    <span class="absolute top-0.5 start-0.5 h-5 w-5 rounded-full bg-white shadow transition"
+                          :class="tilt ? 'translate-x-5 rtl:-translate-x-5' : 'translate-x-0'"></span>
+                </span>
             </button>
         </div>
         <p x-show="tiltPermissionDenied" x-cloak class="mt-2 text-xs text-red-600 dark:text-red-400">{{ __('Permission needed to use tilt. Check your device settings.') }}</p>

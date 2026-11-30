@@ -2,7 +2,7 @@
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}" dir="{{ app()->getLocale() === 'ar' ? 'rtl' : 'ltr' }}" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>{{ $title ? $title.' - '.config('app.name', 'Store') : config('app.name', 'Store') }}</title>
 
@@ -59,14 +59,14 @@
 <body class="font-sans text-slate-700 antialiased bg-white dark:bg-slate-950 dark:text-slate-300">
     <div id="bg-scene" class="pointer-events-none fixed inset-0 z-0" aria-hidden="true"></div>
 
-    <div x-data="{ open: false }" class="relative z-10 min-h-screen flex flex-col">
+    <div x-data="{ open: false }" class="relative z-10 min-h-[100dvh] flex flex-col">
         <!-- Announcement -->
         <div class="bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600 px-4 py-2 text-center text-xs font-semibold tracking-wide text-white sm:text-sm">
             {{ __('Free shipping on all orders over $50 — 30-day easy returns') }}
         </div>
 
         <!-- Header -->
-        <header class="sticky top-0 z-40 border-b border-slate-200/70 bg-white/80 backdrop-blur-xl dark:border-slate-800/70 dark:bg-slate-950/80">
+        <header class="safe-top sticky top-0 z-40 border-b border-slate-200/70 bg-white/80 backdrop-blur-xl dark:border-slate-800/70 dark:bg-slate-950/80">
             <nav class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
                 <a href="{{ route('home') }}" class="flex items-center gap-2.5">
                     <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 shadow-lg shadow-indigo-600/25">
@@ -97,7 +97,7 @@
 
                 <div class="flex items-center gap-2 md:hidden">
                     <x-cart-preview />
-                    <button @click="open = !open" class="inline-flex h-10 w-10 items-center justify-center rounded-xl text-slate-500 transition hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800">
+                    <button @click="open = !open" class="inline-flex h-11 w-11 items-center justify-center rounded-xl text-slate-500 transition hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800">
                         <svg x-show="!open" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
                         </svg>
@@ -109,7 +109,7 @@
             </nav>
 
             <!-- Mobile menu -->
-            <div x-show="open" x-cloak x-transition class="border-t border-slate-200 bg-white px-4 pb-5 pt-3 dark:border-slate-800 dark:bg-slate-950 md:hidden">
+            <div x-show="open" x-cloak x-transition class="safe-bottom border-t border-slate-200 bg-white px-4 pb-5 pt-3 dark:border-slate-800 dark:bg-slate-950 md:hidden">
                 <div class="flex flex-col gap-1">
                     <a href="{{ route('home') }}" @click="open = false" class="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800">{{ __('Home') }}</a>
                     <a href="{{ route('pages.why-us') }}" @click="open = false" class="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800">{{ __('Why us') }}</a>

@@ -1,4 +1,4 @@
-<nav x-data="{ open: false }" class="sticky top-0 z-40 border-b border-slate-200 bg-white/80 backdrop-blur-xl dark:border-slate-800 dark:bg-slate-950/80">
+<nav x-data="{ open: false }" class="safe-top sticky top-0 z-40 border-b border-slate-200 bg-white/80 backdrop-blur-xl dark:border-slate-800 dark:bg-slate-950/80">
     <!-- Primary Navigation Menu -->
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex justify-between h-16">
@@ -49,7 +49,7 @@
 
                 <x-dropdown align="right" width="48">
                     <x-slot name="trigger">
-                        <button class="inline-flex items-center gap-2.5 rounded-xl px-2 py-1.5 text-sm font-medium text-slate-600 transition hover:bg-slate-100 focus:outline-none dark:text-slate-300 dark:hover:bg-slate-800">
+                        <button class="inline-flex min-h-[44px] items-center gap-2.5 rounded-xl px-2 py-1.5 text-sm font-medium text-slate-600 transition hover:bg-slate-100 focus:outline-none dark:text-slate-300 dark:hover:bg-slate-800">
                             <span class="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-indigo-500 to-violet-500 text-xs font-bold uppercase text-white shadow-sm">
                                 {{ \Illuminate\Support\Str::of(Auth::user()->name)->substr(0, 1) }}
                             </span>
@@ -95,7 +95,7 @@
             <!-- Hamburger -->
             <div class="-me-2 flex items-center gap-2 sm:hidden">
                 <x-theme-toggle />
-                <button @click="open = ! open" class="inline-flex items-center justify-center p-2 rounded-xl text-slate-400 hover:text-slate-600 hover:bg-slate-100 focus:outline-none transition duration-150 ease-in-out dark:hover:bg-slate-800 dark:hover:text-slate-200">
+                <button @click="open = ! open" class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center p-2 rounded-xl text-slate-400 hover:text-slate-600 hover:bg-slate-100 focus:outline-none transition duration-150 ease-in-out dark:hover:bg-slate-800 dark:hover:text-slate-200">
                     <svg class="h-6 w-6" stroke="currentColor" fill="none" viewBox="0 0 24 24">
                         <path :class="{'hidden': open, 'inline-flex': ! open }" class="inline-flex" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
                         <path :class="{'hidden': ! open, 'inline-flex': open }" class="hidden" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
@@ -106,7 +106,7 @@
     </div>
 
     <!-- Responsive Navigation Menu -->
-    <div :class="{'block': open, 'hidden': ! open}" class="hidden sm:hidden border-t border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950">
+    <div :class="{'block': open, 'hidden': ! open}" class="safe-bottom hidden sm:hidden border-t border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950">
         <div class="pt-2 pb-3 space-y-1 px-2">
             @if (Auth::user()->role === 'admin')
                 <x-responsive-nav-link :href="route('admin.dashboard')" :active="request()->routeIs('admin.dashboard')">

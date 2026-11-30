@@ -51,7 +51,7 @@
 
     <!-- Stats -->
     <section class="border-b border-slate-100 bg-white/80 py-12 dark:border-slate-800 dark:bg-slate-950/80">
-        <div class="mx-auto grid max-w-7xl grid-cols-2 gap-8 px-4 sm:px-6 lg:grid-cols-4 lg:px-8">
+        <div class="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-4 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8">
             @php
                 $stats = [
                     ['value' => '12k+', 'label' => __('Happy customers')],
