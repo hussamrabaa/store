@@ -83,8 +83,10 @@ class ProductStatusTest extends TestCase
         $draft = Product::factory()->draft()->create();
         $private = Product::factory()->privateProduct()->create();
 
+        $user = User::factory()->create();
+
         foreach ([$draft, $private] as $product) {
-            $response = $this->postJson(route('checkout.store'), [
+            $response = $this->actingAs($user)->postJson(route('checkout.store'), [
                 'email' => 'customer@example.com',
                 'phone' => '123456789',
                 'full_name' => 'Test Customer',
@@ -105,8 +107,9 @@ class ProductStatusTest extends TestCase
     public function test_checkout_accepts_public_products(): void
     {
         $product = Product::factory()->create();
+        $user = User::factory()->create();
 
-        $response = $this->postJson(route('checkout.store'), [
+        $response = $this->actingAs($user)->postJson(route('checkout.store'), [
             'email' => 'customer@example.com',
             'phone' => '123456789',
             'full_name' => 'Test Customer',

@@ -7,19 +7,28 @@
                 </h2>
                 <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">{{ __('An overview of your store at a glance.') }}</p>
             </div>
-            <a href="{{ route('home') }}"
-               class="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition hover:border-slate-300 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800">
-                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
-                </svg>
-                {{ __('Back to store') }}
-            </a>
+            <div class="flex flex-wrap items-center gap-3">
+                <a href="{{ route('dashboard') }}"
+                   class="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition hover:border-slate-300 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800">
+                    <svg class="h-4 w-4 rtl:rotate-180" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
+                    </svg>
+                    {{ __('My account') }}
+                </a>
+                <a href="{{ route('home') }}"
+                   class="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition hover:border-slate-300 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800">
+                    <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+                    </svg>
+                    {{ __('Back to store') }}
+                </a>
+            </div>
         </div>
     </x-slot>
 
     <div class="py-10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-            <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 {{ isset($stats['orders']) ? 'lg:grid-cols-4' : 'lg:grid-cols-3' }}">
+            <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
                 <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
                     <div class="flex items-center justify-between">
                         <p class="text-sm font-medium text-slate-500 dark:text-slate-400">{{ __('Products') }}</p>
@@ -56,34 +65,30 @@
                     <p class="mt-4 text-3xl font-extrabold text-slate-900 dark:text-white">{{ $stats['admins'] }}</p>
                 </div>
 
-                @if (isset($stats['orders']))
-                    <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-                        <div class="flex items-center justify-between">
-                            <p class="text-sm font-medium text-slate-500 dark:text-slate-400">{{ __('Orders') }}</p>
-                            <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-sky-50 text-sky-600 dark:bg-sky-500/15 dark:text-sky-400">
-                                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="1.7" stroke="currentColor">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2.25 5.25H6.75A2.25 2.25 0 014.5 19V5.25A2.25 2.25 0 016.75 3h7.5l4.5 4.5v11.25A2.25 2.25 0 0116.5 21z" />
-                                </svg>
-                            </span>
-                        </div>
-                        <p class="mt-4 text-3xl font-extrabold text-slate-900 dark:text-white">{{ $stats['orders'] }}</p>
-                        <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">{{ $stats['pending_orders'] }} {{ __('Pending') }}</p>
+                <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+                    <div class="flex items-center justify-between">
+                        <p class="text-sm font-medium text-slate-500 dark:text-slate-400">{{ __('Orders') }}</p>
+                        <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-sky-50 text-sky-600 dark:bg-sky-500/15 dark:text-sky-400">
+                            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="1.7" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2.25 5.25H6.75A2.25 2.25 0 014.5 19V5.25A2.25 2.25 0 016.75 3h7.5l4.5 4.5v11.25A2.25 2.25 0 0116.5 21z" />
+                            </svg>
+                        </span>
                     </div>
-                @endif
+                    <p class="mt-4 text-3xl font-extrabold text-slate-900 dark:text-white">{{ $stats['orders'] }}</p>
+                    <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">{{ $stats['pending_orders'] }} {{ __('Pending') }}</p>
+                </div>
             </div>
 
             <div class="rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
                 <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-6 py-5 dark:border-slate-800">
                     <h3 class="text-lg font-bold text-slate-900 dark:text-white">{{ __('Recent products') }}</h3>
-                    @if (in_array(Auth::user()->role, ['admin', 'editor'], true))
-                        <a href="{{ route('admin.products.create') }}"
+                    <a href="{{ route('admin.products.create') }}"
                            class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-indigo-600/20 transition hover:shadow-indigo-600/40 hover:brightness-110">
                             <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
                             </svg>
                             {{ __('Add product') }}
                         </a>
-                    @endif
                 </div>
 
                 <div class="p-6">

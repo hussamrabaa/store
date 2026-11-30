@@ -18,6 +18,13 @@ class CheckoutController extends Controller
 
     public function store(Request $request): JsonResponse
     {
+        // Orders must belong to an account so we can track who placed them.
+        if (! $request->user()) {
+            return response()->json([
+                'message' => __('You must be logged in to place an order.'),
+            ], 401);
+        }
+
         $data = $request->validate([
             'email' => ['required', 'email', 'max:255'],
             'phone' => ['required', 'string', 'max:50'],
@@ -60,7 +67,7 @@ class CheckoutController extends Controller
         $order = DB::transaction(function () use ($request, $data, $items, $subtotal, $shipping, $total) {
             $order = Order::create([
                 'number' => $this->generateNumber(),
-                'user_id' => $request->user()?->id,
+                'user_id' => $request->user()->id,
                 'customer_name' => $data['full_name'],
                 'email' => $data['email'],
                 'phone' => $data['phone'],

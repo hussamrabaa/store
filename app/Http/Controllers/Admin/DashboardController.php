@@ -15,12 +15,9 @@ class DashboardController extends Controller
             'products' => Product::count(),
             'users' => User::count(),
             'admins' => User::where('role', 'admin')->count(),
+            'orders' => Order::count(),
+            'pending_orders' => Order::where('status', Order::STATUS_PENDING)->count(),
         ];
-
-        if (in_array(request()->user()->role, ['admin', 'editor'], true)) {
-            $stats['orders'] = Order::count();
-            $stats['pending_orders'] = Order::where('status', Order::STATUS_PENDING)->count();
-        }
 
         $recentProducts = Product::latest()->take(5)->get();
 
