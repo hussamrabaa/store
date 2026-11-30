@@ -27,13 +27,14 @@ export function registerSiteSettings(Alpine) {
 
         refreshDeviceSupport() {
             const coarse = window.matchMedia('(pointer: coarse)').matches;
-            const noHover = window.matchMedia('(hover: none)').matches;
             const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-            this.isTouch = coarse && noHover;
+            // Phone-like device (loose check so phones aren't misclassified).
+            this.isTouch = coarse;
+            this.reduceMotion = reduceMotion;
+            // Tilt can still be shown everywhere; function requires a phone sensor.
             this.tiltSupported = this.isTouch
-                && typeof window.DeviceOrientationEvent !== 'undefined'
-                && !reduceMotion;
+                && typeof window.DeviceOrientationEvent !== 'undefined';
         },
 
         setTheme(mode) {

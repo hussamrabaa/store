@@ -44,8 +44,8 @@
         </div>
     </div>
 
-    {{-- Effects: device tilt (phones only) --}}
-    <div x-show="tiltSupported" x-cloak class="mb-1 rounded-lg bg-slate-50 p-3 dark:bg-slate-800/50">
+    {{-- Effects: device tilt (always shown; works on phones) --}}
+    <div class="mb-1 rounded-lg bg-slate-50 p-3 dark:bg-slate-800/50">
         <div class="flex items-center justify-between gap-3">
             <div class="min-w-0">
                 <p class="text-sm font-semibold text-slate-900 dark:text-white">{{ __('Tilt effect') }}</p>

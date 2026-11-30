@@ -13,6 +13,7 @@ use App\Http\Controllers\LocaleController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\SettingsController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
@@ -27,6 +28,8 @@ Route::post('/contact', [PageController::class, 'submitContact'])->name('pages.c
 Route::get('/cart', [CartController::class, 'index'])->name('cart.index');
 
 Route::get('/locale/{locale}', LocaleController::class)->name('locale.switch');
+
+Route::get('/settings', [SettingsController::class, 'index'])->name('settings');
 
 Route::middleware('auth')->group(function () {
     // Checkout requires a signed-in account so orders can be tracked to a user.

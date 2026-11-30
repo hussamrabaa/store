@@ -36,6 +36,9 @@
         <x-dropdown-link :href="route('profile.edit')">
             {{ __('Profile') }}
         </x-dropdown-link>
+        <x-dropdown-link :href="route('settings')">
+            {{ __('Site settings') }}
+        </x-dropdown-link>
 
         @if ($isEditor)
             <div class="border-t border-slate-100 dark:border-slate-800"></div>
