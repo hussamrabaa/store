@@ -1,4 +1,33 @@
-<form method="POST" action="{{ $action }}" enctype="multipart/form-data" class="space-y-5">
+@php
+    $product = $product ?? null;
+
+    $backgroundService = app(\App\Services\ProductBackground::class);
+    $defaultBackground = $backgroundService->default();
+    $selectedBackgroundType = old('background_type', $product?->background_type ?? \App\Models\Product::BACKGROUND_DEFAULT);
+
+    $imageEditorConfig = [
+        'backgroundRemoved' => (bool) old('background_removed', $product?->background_removed ?? false),
+        'existingImage' => $product?->image ? asset($product->image) : null,
+        'existingOriginal' => $product?->image_original ? asset($product->image_original) : null,
+        'defaultType' => $defaultBackground['type'],
+        'defaultColor' => $defaultBackground['type'] === 'color' ? $defaultBackground['value'] : null,
+        'defaultImage' => $defaultBackground['type'] === 'image' && filled($defaultBackground['value'])
+            ? asset($defaultBackground['value'])
+            : null,
+        'bgType' => $selectedBackgroundType,
+        'bgColor' => old('background_color', $product?->background_color ?: '#f1f5f9'),
+        'bgImage' => $product?->background_image ? asset($product->background_image) : null,
+        'messages' => [
+            'tooLarge' => __('The processed image is too large. Try a smaller photo.'),
+            'encode' => __('Could not process this image in the browser.'),
+            'browser' => __('Your browser cannot apply the processed image automatically. The original will be uploaded.'),
+            'color' => __('Could not read that color.'),
+        ],
+    ];
+@endphp
+
+<form method="POST" action="{{ $action }}" enctype="multipart/form-data" class="space-y-5"
+      x-data="productImage(@js($imageEditorConfig))">
     @csrf
     @if (($method ?? 'POST') !== 'POST')
         @method($method)
@@ -107,18 +136,150 @@
             <x-input-error :messages="$errors->get('status')" class="mt-2" />
         </div>
 
-        <div>
-            <x-input-label for="image" :value="__('Image')" />
-            @isset($product)
-                @if ($product->image)
-                    <img src="{{ asset($product->image) }}" alt="{{ $product->name }}"
-                         class="mt-2 h-20 w-20 rounded-xl bg-white object-contain p-1 ring-1 ring-slate-200 dark:bg-slate-950 dark:ring-slate-700">
-                @endif
-            @endisset
-            <input id="image" name="image" type="file" accept="image/*"
-                   class="mt-2 block w-full text-sm text-slate-600 file:me-3 file:rounded-lg file:border-0 file:bg-indigo-50 file:px-3 file:py-2 file:text-sm file:font-semibold file:text-indigo-700 hover:file:bg-indigo-100 dark:text-slate-300 dark:file:bg-indigo-500/15 dark:file:text-indigo-300 dark:hover:file:bg-indigo-500/25" @if (! isset($product)) required @endif>
-            <p class="mt-1.5 text-xs text-slate-500 dark:text-slate-400">{{ __('JPG, PNG or WEBP. Max 2 MB.') }}</p>
+        <div class="space-y-5 rounded-xl border border-slate-200 p-5 dark:border-slate-800 sm:col-span-2">
+            <div class="flex flex-wrap items-start justify-between gap-3">
+                <div>
+                    <x-input-label for="image" :value="__('Product image')" />
+                    <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">{{ __('JPG, PNG or WEBP up to 4 MB. Photos on a plain background work best.') }}</p>
+                </div>
+                <span x-show="removed" x-cloak class="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300">
+                    <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+                    {{ __('Background removed') }}
+                </span>
+            </div>
+
+            <input id="image" x-ref="imageInput" name="image" type="file" accept="image/*" @change="onFileSelected($event)"
+                   class="block w-full text-sm text-slate-600 file:me-3 file:rounded-lg file:border-0 file:bg-indigo-50 file:px-3 file:py-2 file:text-sm file:font-semibold file:text-indigo-700 hover:file:bg-indigo-100 dark:text-slate-300 dark:file:bg-indigo-500/15 dark:file:text-indigo-300 dark:hover:file:bg-indigo-500/25" @if (! isset($product)) required @endif>
+            <input type="file" name="image_original" x-ref="originalInput" accept="image/*" class="hidden" aria-hidden="true" tabindex="-1">
+            <input type="hidden" name="background_removed" :value="removed ? 1 : 0">
             <x-input-error :messages="$errors->get('image')" class="mt-2" />
+            <x-input-error :messages="$errors->get('image_original')" class="mt-2" />
+
+            <div class="grid gap-4 sm:grid-cols-2">
+                <div>
+                    <p class="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">{{ __('Original') }}</p>
+                    <div class="relative aspect-square overflow-hidden rounded-xl border border-slate-200 bg-slate-100 dark:border-slate-700 dark:bg-slate-800">
+                        <img x-show="originalPreviewUrl" :src="originalPreviewUrl" alt=""
+                             @click="pickColorAt($event)"
+                             :class="picking ? 'cursor-crosshair' : 'cursor-default'"
+                             class="h-full w-full object-contain p-3">
+                        <div x-show="!originalPreviewUrl" x-cloak class="flex h-full w-full items-center justify-center px-4 text-center text-xs text-slate-400 dark:text-slate-500">
+                            {{ __('Select an image to start') }}
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <p class="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">{{ __('Preview') }}</p>
+                    <div class="relative aspect-square overflow-hidden rounded-xl border border-slate-200 dark:border-slate-700" :style="backgroundStyle">
+                        <img x-show="previewUrl" :src="previewUrl" alt="" class="relative h-full w-full object-contain p-3">
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5">
+                <label class="inline-flex items-center gap-2 text-sm font-medium text-slate-700 dark:text-slate-300">
+                    <input type="checkbox" x-model="autoRemove"
+                           class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 dark:border-slate-600 dark:bg-slate-950">
+                    {{ __('Remove automatically') }}
+                </label>
+
+                <button type="button" @click="process()" :disabled="!originalPreviewUrl || busy"
+                        class="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3 py-2 text-xs font-semibold text-white transition hover:bg-indigo-500 disabled:cursor-not-allowed disabled:opacity-50">
+                    {{ __('Remove background') }}
+                </button>
+
+                <button type="button" @click="picking = !picking" :disabled="!originalPreviewUrl"
+                        class="inline-flex items-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-semibold transition disabled:cursor-not-allowed disabled:opacity-50"
+                        :class="picking ? 'border-indigo-500 bg-indigo-50 text-indigo-700 dark:bg-indigo-500/10 dark:text-indigo-300' : 'border-slate-200 text-slate-700 hover:border-slate-300 dark:border-slate-700 dark:text-slate-300'">
+                    {{ __('Pick background color') }}
+                </button>
+
+                <button type="button" @click="restoreOriginal()" x-show="removed" x-cloak
+                        class="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-700 transition hover:border-slate-300 dark:border-slate-700 dark:text-slate-300">
+                    {{ __('Reset') }}
+                </button>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3" x-show="originalPreviewUrl">
+                <label for="tolerance" class="text-xs font-semibold text-slate-600 dark:text-slate-400">{{ __('Tolerance') }}</label>
+                <input id="tolerance" type="range" min="5" max="90" step="1" x-model.number="tolerance" @input="queueProcess()"
+                       class="h-1.5 w-40 cursor-pointer accent-indigo-600">
+                <span class="text-xs tabular-nums text-slate-500 dark:text-slate-400" x-text="tolerance"></span>
+                <label class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 dark:text-slate-400">
+                    <input type="checkbox" x-model="feather" @change="queueProcess()"
+                           class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 dark:border-slate-600 dark:bg-slate-950">
+                    {{ __('Smooth edges') }}
+                </label>
+            </div>
+
+            <p x-show="pickedHex" x-cloak class="text-xs text-slate-500 dark:text-slate-400">
+                {{ __('Picked color') }}: <span class="font-mono font-semibold" x-text="pickedHex"></span>
+            </p>
+            <p x-show="busy" x-cloak class="text-xs font-medium text-indigo-600 dark:text-indigo-400">{{ __('Processing image...') }}</p>
+            <p x-show="error" x-cloak class="text-xs font-medium text-red-600 dark:text-red-400" x-text="error"></p>
+            <p x-show="warning" x-cloak class="text-xs font-medium text-amber-600 dark:text-amber-400" x-text="warning"></p>
+
+            @if ($product?->image_original)
+                <div class="flex flex-wrap items-center gap-3">
+                    <button type="button" @click="reEditOriginal()"
+                            class="text-xs font-semibold text-indigo-600 transition hover:text-indigo-500 dark:text-indigo-400">
+                        {{ __('Re-edit the original photo') }}
+                    </button>
+                    <label class="inline-flex items-center gap-2 text-xs font-medium text-slate-600 dark:text-slate-400">
+                        <input type="checkbox" name="restore_original" value="1" x-ref="restoreOriginalInput"
+                               class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 dark:border-slate-600 dark:bg-slate-950">
+                        {{ __('Use the original photo when saving') }}
+                    </label>
+                </div>
+            @endif
+        </div>
+
+        <div class="space-y-4 rounded-xl border border-slate-200 p-5 dark:border-slate-800 sm:col-span-2">
+            <div>
+                <x-input-label :value="__('Background')" />
+                <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">{{ __('Shown behind this product on cards and its page.') }}</p>
+            </div>
+
+            <div class="grid gap-2 sm:grid-cols-3">
+                @foreach ([\App\Models\Product::BACKGROUND_DEFAULT => __('Use store default'), \App\Models\Product::BACKGROUND_COLOR => __('Solid color'), \App\Models\Product::BACKGROUND_IMAGE => __('Image')] as $value => $label)
+                    <label class="flex cursor-pointer items-center gap-2 rounded-xl border px-3 py-2.5 text-sm font-semibold transition"
+                           :class="bgType === @js($value)
+                               ? 'border-indigo-500 bg-indigo-50 text-indigo-700 dark:bg-indigo-500/10 dark:text-indigo-300'
+                               : 'border-slate-200 text-slate-700 hover:border-slate-300 dark:border-slate-700 dark:text-slate-300 dark:hover:border-slate-600'">
+                        <input type="radio" name="background_type" value="{{ $value }}" x-model="bgType"
+                               class="border-slate-300 text-indigo-600 focus:ring-indigo-500 dark:border-slate-600 dark:bg-slate-950">
+                        {{ $label }}
+                    </label>
+                @endforeach
+            </div>
+            <x-input-error :messages="$errors->get('background_type')" class="mt-2" />
+
+            <div x-show="bgType === 'color'" x-cloak class="flex items-center gap-3">
+                <input type="color" name="background_color" x-model="bgColor"
+                       class="h-10 w-14 cursor-pointer rounded-lg border border-slate-300 bg-white p-1 dark:border-slate-700 dark:bg-slate-950">
+                <span class="text-sm font-medium text-slate-600 dark:text-slate-300" x-text="bgColor"></span>
+            </div>
+            <x-input-error :messages="$errors->get('background_color')" class="mt-2" />
+
+            <div x-show="bgType === 'image'" x-cloak class="space-y-3">
+                @if ($product?->background_image)
+                    <div class="flex items-center gap-3">
+                        <img src="{{ asset($product->background_image) }}" alt=""
+                             class="h-16 w-16 rounded-lg object-cover ring-1 ring-slate-200 dark:ring-slate-700">
+                        <label class="inline-flex items-center gap-2 text-sm font-medium text-slate-700 dark:text-slate-300">
+                            <input type="checkbox" name="remove_background_image" value="1"
+                                   class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 dark:border-slate-600 dark:bg-slate-950">
+                            {{ __('Remove background image') }}
+                        </label>
+                    </div>
+                @endif
+
+                <input type="file" name="background_image" accept="image/*" @change="onBackgroundSelected($event)"
+                       class="block w-full text-sm text-slate-600 file:me-3 file:rounded-lg file:border-0 file:bg-indigo-50 file:px-3 file:py-2 file:text-sm file:font-semibold file:text-indigo-700 hover:file:bg-indigo-100 dark:text-slate-300 dark:file:bg-indigo-500/15 dark:file:text-indigo-300 dark:hover:file:bg-indigo-500/25">
+                <p class="text-xs text-slate-500 dark:text-slate-400">{{ __('JPG, PNG or WEBP up to 4 MB. Shown with cover, so the edges may be cropped.') }}</p>
+                <x-input-error :messages="$errors->get('background_image')" class="mt-2" />
+            </div>
         </div>
     </div>
 

@@ -85,7 +85,8 @@
                 </div>
 
                 <div class="hidden items-center gap-2 md:flex">
-                    <x-site-settings />
+                    <x-theme-toggle />
+                    <x-locale-switcher />
                     <x-cart-preview />
 
                     @auth

@@ -32,7 +32,8 @@ class ProductController extends Controller
         );
 
         $data = $translator->translateProduct($data);
-        $data['image'] = $request->file('image')->store('products', 'uploads');
+        $data = $this->withImage($request, $data);
+        $data = $this->withBackground($request, $data);
         $data['user_id'] = $request->user()->id;
 
         Product::create($data);
@@ -64,14 +65,8 @@ class ProductController extends Controller
         unset($data['retranslate_ar'], $data['retranslate_en']);
 
         $data = $translator->translateProduct($data, $overwriteArabic, $overwriteEnglish);
-
-        if ($request->hasFile('image')) {
-            if ($product->image) {
-                Storage::disk('uploads')->delete($product->image);
-            }
-
-            $data['image'] = $request->file('image')->store('products', 'uploads');
-        }
+        $data = $this->withImage($request, $data, $product);
+        $data = $this->withBackground($request, $data, $product);
 
         $product->update($data);
 
@@ -116,15 +111,123 @@ class ProductController extends Controller
 
     public function destroy(Product $product): RedirectResponse
     {
-        if ($product->image) {
-            Storage::disk('uploads')->delete($product->image);
-        }
+        $this->deleteStoredFiles($product);
 
         $product->delete();
 
         return redirect()
             ->route('admin.products.index')
             ->with('success', __('Product deleted successfully.'));
+    }
+
+    /**
+     * Store the uploaded image and its untouched original, deleting replaced files.
+     *
+     * @param  array<string, mixed>  $data
+     * @return array<string, mixed>
+     */
+    private function withImage(Request $request, array $data, ?Product $product = null): array
+    {
+        unset($data['image_original'], $data['background_removed'], $data['restore_original']);
+
+        if ($request->hasFile('image')) {
+            if ($product?->image) {
+                Storage::disk('uploads')->delete($product->image);
+            }
+
+            if ($product?->image_original) {
+                Storage::disk('uploads')->delete($product->image_original);
+            }
+
+            $data['image'] = $request->file('image')->store('products', 'uploads');
+            $data['image_original'] = $request->hasFile('image_original')
+                ? $request->file('image_original')->store('products', 'uploads')
+                : null;
+            $data['background_removed'] = $request->boolean('background_removed');
+        } elseif ($product && $request->boolean('restore_original') && filled($product->image_original)) {
+            if ($product->image && $product->image !== $product->image_original) {
+                Storage::disk('uploads')->delete($product->image);
+            }
+
+            $data['image'] = $product->image_original;
+            $data['image_original'] = null;
+            $data['background_removed'] = false;
+        }
+
+        return $data;
+    }
+
+    /**
+     * Store the product background selection and its optional image.
+     *
+     * @param  array<string, mixed>  $data
+     * @return array<string, mixed>
+     */
+    private function withBackground(Request $request, array $data, ?Product $product = null): array
+    {
+        unset(
+            $data['background_type'],
+            $data['background_color'],
+            $data['background_image'],
+            $data['remove_background_image'],
+        );
+
+        $type = $request->input('background_type', $product?->background_type ?? Product::BACKGROUND_DEFAULT);
+
+        if (! in_array($type, array_keys(Product::BACKGROUND_TYPES), true)) {
+            $type = Product::BACKGROUND_DEFAULT;
+        }
+
+        $data['background_type'] = $type;
+
+        if ($request->filled('background_color')) {
+            $data['background_color'] = $request->input('background_color');
+        } elseif (! $product) {
+            $data['background_color'] = null;
+        }
+
+        if ($request->hasFile('background_image')) {
+            if ($product?->background_image) {
+                Storage::disk('uploads')->delete($product->background_image);
+            }
+
+            $data['background_image'] = $request->file('background_image')
+                ->store('backgrounds/products', 'uploads');
+            $data['background_type'] = Product::BACKGROUND_IMAGE;
+        } elseif ($request->boolean('remove_background_image')) {
+            if ($product?->background_image) {
+                Storage::disk('uploads')->delete($product->background_image);
+            }
+
+            $data['background_image'] = null;
+
+            if ($data['background_type'] === Product::BACKGROUND_IMAGE) {
+                $data['background_type'] = Product::BACKGROUND_DEFAULT;
+            }
+        }
+
+        $hasImage = array_key_exists('background_image', $data)
+            ? filled($data['background_image'])
+            : filled($product?->background_image);
+
+        if ($data['background_type'] === Product::BACKGROUND_IMAGE && ! $hasImage) {
+            $data['background_type'] = Product::BACKGROUND_DEFAULT;
+        }
+
+        return $data;
+    }
+
+    private function deleteStoredFiles(Product $product): void
+    {
+        $paths = array_unique(array_filter([
+            $product->image,
+            $product->image_original,
+            $product->background_image,
+        ]));
+
+        foreach ($paths as $path) {
+            Storage::disk('uploads')->delete($path);
+        }
     }
 
     /**
@@ -139,7 +242,14 @@ class ProductController extends Controller
             'description_ar' => ['nullable', 'string', 'required_without:description_en'],
             'price' => ['required', 'numeric', 'min:0'],
             'status' => ['required', Rule::in(array_keys(Product::STATUSES))],
-            'image' => [$imageRequired ? 'required' : 'nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'image' => [$imageRequired ? 'required' : 'nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
+            'image_original' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
+            'background_removed' => ['sometimes', 'boolean'],
+            'background_type' => ['nullable', Rule::in(array_keys(Product::BACKGROUND_TYPES))],
+            'background_color' => ['nullable', 'regex:/^#[0-9a-fA-F]{6}$/', 'required_if:background_type,color'],
+            'background_image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
+            'remove_background_image' => ['sometimes', 'boolean'],
+            'restore_original' => ['sometimes', 'boolean'],
         ];
     }
 

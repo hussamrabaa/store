@@ -73,7 +73,8 @@
                 </div>
 
                 <div class="hidden items-center gap-2 md:flex">
-                    <x-site-settings />
+                    <x-theme-toggle />
+                    <x-locale-switcher />
                     <x-cart-preview />
                     @auth
                         <x-storefront-account-menu />
@@ -278,38 +279,7 @@
                     @else
                         <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                             @foreach ($products as $product)
-                                <a href="{{ route('products.show', $product) }}"
-                                   class="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl dark:border-slate-800 dark:bg-slate-950 dark:hover:shadow-black/40">
-                                    <div class="relative aspect-[4/3] overflow-hidden bg-slate-100 dark:bg-slate-800">
-                                        @if ($product->image)
-                                            <img src="{{ asset($product->image) }}" alt="{{ $product->name }}"
-                                                 class="h-full w-full object-contain p-4 transition duration-500 group-hover:scale-105">
-                                        @else
-                                            <div class="flex h-full w-full items-center justify-center bg-gradient-to-br from-slate-100 to-slate-200 text-slate-400 dark:from-slate-800 dark:to-slate-700 dark:text-slate-500">
-                                                <svg class="h-12 w-12" fill="none" viewBox="0 0 24 24" stroke-width="1.4" stroke="currentColor">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
-                                                </svg>
-                                            </div>
-                                        @endif
-                                        <span class="absolute start-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-white/90 px-2.5 py-1 text-xs font-semibold text-emerald-700 shadow-sm backdrop-blur dark:bg-slate-900/90 dark:text-emerald-400">
-                                            <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
-                                            {{ __('In stock') }}
-                                        </span>
-                                    </div>
-                                    <div class="flex flex-1 flex-col p-5">
-                                        <h3 class="text-lg font-bold text-slate-900 dark:text-white">{{ $product->name }}</h3>
-                                        <p class="mt-1.5 line-clamp-2 flex-1 text-sm leading-relaxed text-slate-600 dark:text-slate-400">{{ $product->description }}</p>
-                                        <div class="mt-4 flex items-center justify-between border-t border-slate-100 pt-4 dark:border-slate-800">
-                                            <span class="text-xl font-extrabold text-slate-900 dark:text-white">${{ number_format((float) $product->price, 2) }}</span>
-                                            <span class="inline-flex items-center gap-1.5 rounded-lg bg-indigo-50 px-3 py-1.5 text-xs font-semibold text-indigo-700 dark:bg-indigo-500/10 dark:text-indigo-300">
-                                                <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
-                                                </svg>
-                                                {{ __('Available') }}
-                                            </span>
-                                        </div>
-                                    </div>
-                                </a>
+                                <x-product-card :product="$product" />
                             @endforeach
                         </div>
                     @endif

@@ -10,11 +10,37 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-#[Fillable(['name_en', 'name_ar', 'description_en', 'description_ar', 'price', 'image', 'user_id', 'status'])]
+#[Fillable([
+    'name_en',
+    'name_ar',
+    'description_en',
+    'description_ar',
+    'price',
+    'image',
+    'image_original',
+    'background_removed',
+    'background_type',
+    'background_color',
+    'background_image',
+    'user_id',
+    'status',
+])]
 class Product extends Model
 {
     /** @use HasFactory<ProductFactory> */
     use HasFactory;
+
+    public const BACKGROUND_DEFAULT = 'default';
+
+    public const BACKGROUND_COLOR = 'color';
+
+    public const BACKGROUND_IMAGE = 'image';
+
+    public const BACKGROUND_TYPES = [
+        self::BACKGROUND_DEFAULT => 'Use default',
+        self::BACKGROUND_COLOR => 'Solid color',
+        self::BACKGROUND_IMAGE => 'Image',
+    ];
 
     public const STATUS_PUBLIC = 'public';
 
@@ -37,6 +63,7 @@ class Product extends Model
     {
         return [
             'price' => 'decimal:2',
+            'background_removed' => 'boolean',
         ];
     }
 

@@ -83,7 +83,13 @@
                 </div>
 
                 <div class="flex items-center gap-2">
-                    <x-site-settings />
+                    <div class="hidden items-center gap-2 md:flex">
+                        <x-theme-toggle />
+                        <x-locale-switcher />
+                    </div>
+                    <div class="md:hidden">
+                        <x-site-settings />
+                    </div>
                     <x-cart-preview />
                 </div>
             </nav>
@@ -107,6 +113,14 @@
             </div>
 
             <section class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-16">
+                @php
+                    $productBackgroundService = app(\App\Services\ProductBackground::class);
+                    $productBackground = $productBackgroundService->resolve($product);
+                    $productBackgroundStyle = $productBackgroundService->styleFor($productBackground);
+                    $productStudio = $product->background_removed
+                        && $productBackground['type'] === \App\Models\SiteSetting::BACKGROUND_NONE;
+                @endphp
+
                 <div class="grid gap-12 lg:grid-cols-2 lg:items-start lg:gap-20">
                     <!-- Gallery -->
                     <div class="animate-fade-up" x-data="{ zoom: false }">
@@ -114,7 +128,13 @@
                             <div class="pointer-events-none absolute -inset-4 rounded-[2.5rem] bg-gradient-to-tr from-indigo-500/20 via-violet-500/10 to-sky-400/20 blur-2xl"></div>
 
                             <div class="relative overflow-hidden rounded-[2rem] border border-slate-200/80 bg-white shadow-2xl shadow-slate-900/10 dark:border-slate-800 dark:bg-slate-900 dark:shadow-black/40">
-                                <div class="grid-pattern relative aspect-square w-full overflow-hidden">
+                                <div class="relative aspect-square w-full overflow-hidden @if ($productStudio) product-stage @elseif ($productBackgroundStyle === '') grid-pattern @endif"
+                                     @if ($productBackgroundStyle) style="{{ $productBackgroundStyle }}" @endif>
+                                    @if ($productStudio)
+                                        <span aria-hidden="true"
+                                              class="pointer-events-none absolute inset-x-[20%] bottom-[10%] h-[8%] rounded-[50%] bg-slate-900/15 blur-2xl dark:bg-black/50"></span>
+                                    @endif
+
                                     <span class="absolute start-5 top-5 z-10 inline-flex items-center gap-1.5 rounded-full bg-white/90 px-3 py-1.5 text-xs font-bold uppercase tracking-wide text-emerald-700 shadow-sm backdrop-blur dark:bg-slate-950/90 dark:text-emerald-400">
                                         <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
                                         {{ __('In stock') }}
@@ -124,7 +144,7 @@
                                         <img src="{{ asset($product->image) }}" alt="{{ $product->name }}"
                                              @click="zoom = !zoom"
                                              :class="zoom ? 'scale-110 cursor-zoom-out' : 'scale-100 cursor-zoom-in'"
-                                             class="h-full w-full object-contain p-8 transition-transform duration-500 sm:p-12">
+                                             class="h-full w-full object-contain p-8 transition-transform duration-500 sm:p-12 @if ($productStudio) drop-shadow-[0_22px_28px_rgba(15,23,42,0.22)] dark:drop-shadow-[0_24px_32px_rgba(0,0,0,0.65)] @endif">
                                     @else
                                         <div class="flex h-full w-full items-center justify-center bg-gradient-to-br from-slate-100 to-slate-200 text-slate-400 dark:from-slate-800 dark:to-slate-700 dark:text-slate-500">
                                             <svg class="h-20 w-20" fill="none" viewBox="0 0 24 24" stroke-width="1.2" stroke="currentColor">
@@ -231,6 +251,8 @@
                                 </div>
 
                                 <button type="button"
+                                        data-cart-add
+                                        data-cart-image="{{ $product->image ? asset($product->image) : '' }}"
                                         @click="$store.cart.add({ id: {{ $product->id }}, name: @js($product->name), price: {{ (float) $product->price }}, image: @js($product->image ? asset($product->image) : null) }, qty); added = true; setTimeout(() => added = false, 1600)"
                                         class="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 px-6 py-3.5 text-base font-semibold text-white shadow-xl shadow-indigo-600/25 transition hover:-translate-y-0.5 hover:shadow-indigo-600/40">
                                     <svg x-show="!added" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
@@ -341,26 +363,7 @@
 
                         <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                             @foreach ($related as $item)
-                                <a href="{{ route('products.show', $item) }}"
-                                   class="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl dark:border-slate-800 dark:bg-slate-950 dark:hover:shadow-black/40">
-                                    <div class="relative aspect-[4/3] overflow-hidden bg-slate-100 dark:bg-slate-800">
-                                        @if ($item->image)
-                                            <img src="{{ asset($item->image) }}" alt="{{ $item->name }}"
-                                                 class="h-full w-full object-contain p-4 transition duration-500 group-hover:scale-105">
-                                        @else
-                                            <div class="flex h-full w-full items-center justify-center bg-gradient-to-br from-slate-100 to-slate-200 text-slate-400 dark:from-slate-800 dark:to-slate-700 dark:text-slate-500">
-                                                <svg class="h-12 w-12" fill="none" viewBox="0 0 24 24" stroke-width="1.4" stroke="currentColor">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
-                                                </svg>
-                                            </div>
-                                        @endif
-                                    </div>
-                                    <div class="flex flex-1 flex-col p-5">
-                                        <h3 class="text-lg font-bold text-slate-900 dark:text-white">{{ $item->name }}</h3>
-                                        <p class="mt-1.5 line-clamp-2 flex-1 text-sm leading-relaxed text-slate-600 dark:text-slate-400">{{ $item->description }}</p>
-                                        <span class="mt-4 border-t border-slate-100 pt-4 text-xl font-extrabold text-slate-900 dark:border-slate-800 dark:text-white">${{ number_format((float) $item->price, 2) }}</span>
-                                    </div>
-                                </a>
+                                <x-product-card :product="$item" />
                             @endforeach
                         </div>
                     </div>

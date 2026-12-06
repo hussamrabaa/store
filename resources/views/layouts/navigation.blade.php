@@ -123,6 +123,9 @@
                 <x-responsive-nav-link :href="route('admin.users.index')" :active="request()->routeIs('admin.users.*')">
                     {{ __('Users') }}
                 </x-responsive-nav-link>
+                <x-responsive-nav-link :href="route('admin.settings.edit')" :active="request()->routeIs('admin.settings.*')">
+                    {{ __('Store settings') }}
+                </x-responsive-nav-link>
             @endif
             <x-responsive-nav-link :href="route('home')">
                 {{ __('View store') }}

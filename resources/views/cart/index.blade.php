@@ -48,15 +48,15 @@
             <!-- Cart content -->
             <div x-show="$store.cart.items.length > 0" x-cloak class="grid gap-8 lg:grid-cols-3">
                 <div class="lg:col-span-2">
-                    <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
+                    <div data-cart-list class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
                         <div class="flex items-center justify-between border-b border-slate-100 px-5 py-4 dark:border-slate-800">
                             <h2 class="text-lg font-bold text-slate-900 dark:text-white">{{ __('Items') }}</h2>
-                            <button type="button" @click="$store.cart.clear()" class="text-sm font-semibold text-rose-600 transition hover:text-rose-500 dark:text-rose-400">{{ __('Clear cart') }}</button>
+                            <button type="button" @click="$store.cart.clearAnimated($el.closest('[data-cart-list]'))" class="text-sm font-semibold text-rose-600 transition hover:text-rose-500 dark:text-rose-400">{{ __('Clear cart') }}</button>
                         </div>
 
                         <ul class="divide-y divide-slate-100 dark:divide-slate-800">
                             <template x-for="item in $store.cart.items" :key="item.id">
-                                <li class="flex flex-col gap-4 p-5 sm:flex-row sm:items-center">
+                                <li data-cart-item class="flex flex-col gap-4 p-5 sm:flex-row sm:items-center">
                                     <div class="flex flex-1 items-center gap-4">
                                         <div class="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-slate-200 bg-slate-50 dark:border-slate-700 dark:bg-slate-800">
                                             <template x-if="item.image">
@@ -76,7 +76,7 @@
 
                                     <div class="flex items-center justify-between gap-4 sm:justify-end">
                                         <div class="inline-flex items-center rounded-xl border border-slate-200 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-950">
-                                            <button type="button" @click="$store.cart.update(item.id, item.qty - 1)"
+                                            <button type="button" @click="item.qty <= 1 ? $store.cart.removeAnimated(item.id, $el.closest('[data-cart-item]')) : $store.cart.update(item.id, item.qty - 1)"
                                                     class="flex h-11 w-11 items-center justify-center rounded-s-xl text-slate-500 transition hover:bg-slate-50 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white"
                                                     :aria-label="@js(__('Decrease quantity'))">
                                                 <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14" /></svg>
@@ -93,7 +93,7 @@
                                             <p class="text-sm font-extrabold text-slate-900 dark:text-white" x-text="$store.cart.money(item.price * item.qty)"></p>
                                         </div>
 
-                                        <button type="button" @click="$store.cart.remove(item.id)"
+                                        <button type="button" @click="$store.cart.removeAnimated(item.id, $el.closest('[data-cart-item]'))"
                                                 class="inline-flex h-11 w-11 items-center justify-center rounded-lg text-slate-400 transition hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-500/10 dark:hover:text-rose-400"
                                                 :aria-label="@js(__('Remove item'))">
                                             <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">

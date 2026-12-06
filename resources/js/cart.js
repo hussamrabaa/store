@@ -21,6 +21,10 @@ function persist(items) {
     window.dispatchEvent(new CustomEvent('cart:updated'));
 }
 
+function prefersReducedMotion() {
+    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
 document.addEventListener('alpine:init', () => {
     Alpine.store('cart', {
         items: readCart(),
@@ -88,8 +92,41 @@ document.addEventListener('alpine:init', () => {
             persist(readCart().filter((entry) => String(entry.id) !== String(id)));
         },
 
+        removeAnimated(id, element) {
+            if (!element || prefersReducedMotion()) {
+                this.remove(id);
+
+                return;
+            }
+
+            if (element.classList.contains('cart-item-leaving')) {
+                return;
+            }
+
+            element.style.setProperty('--cart-item-height', `${element.offsetHeight}px`);
+            element.classList.add('cart-item-leaving');
+
+            window.setTimeout(() => this.remove(id), 300);
+        },
+
         clear() {
             persist([]);
+        },
+
+        clearAnimated(element) {
+            if (!element || prefersReducedMotion()) {
+                this.clear();
+
+                return;
+            }
+
+            if (element.classList.contains('cart-list-leaving')) {
+                return;
+            }
+
+            element.classList.add('cart-list-leaving');
+
+            window.setTimeout(() => this.clear(), 300);
         },
     });
 });

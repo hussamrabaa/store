@@ -4,6 +4,7 @@ use App\Http\Controllers\AccountOrderController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\OrderController;
 use App\Http\Controllers\Admin\ProductController as AdminProductController;
+use App\Http\Controllers\Admin\SettingsController as AdminSettingsController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\CheckoutController;
@@ -52,6 +53,9 @@ Route::middleware('auth')->group(function () {
     Route::middleware('role:admin')->prefix('admin')->name('admin.')->group(function () {
         // Admin-only dashboard
         Route::get('dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
+
+        Route::get('settings', [AdminSettingsController::class, 'edit'])->name('settings.edit');
+        Route::patch('settings', [AdminSettingsController::class, 'update'])->name('settings.update');
 
         Route::patch('users/{user}/role', [UserController::class, 'updateRole'])->name('users.role');
         Route::resource('users', UserController::class)->only(['index', 'edit', 'update', 'destroy']);

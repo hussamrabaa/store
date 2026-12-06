@@ -4,9 +4,11 @@ namespace Database\Seeders;
 
 use App\Models\Product;
 use App\Models\User;
+use App\Services\BackgroundRemover;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Storage;
+use Throwable;
 
 class DatabaseSeeder extends Seeder
 {
@@ -72,7 +74,7 @@ class DatabaseSeeder extends Seeder
             if (file_exists($source)) {
                 Storage::disk('uploads')->put($path, file_get_contents($source));
 
-                Product::create([
+                $product = Product::create([
                     'name_en' => $sample['name_en'],
                     'name_ar' => $sample['name_ar'],
                     'description_en' => $sample['description_en'],
@@ -81,7 +83,27 @@ class DatabaseSeeder extends Seeder
                     'image' => $path,
                     'user_id' => $admin->id,
                 ]);
+
+                $this->removeBackground($product, $path);
             }
+        }
+    }
+
+    /**
+     * Replace a seeded product photo with a transparent cutout when possible.
+     */
+    private function removeBackground(Product $product, string $originalPath): void
+    {
+        try {
+            $result = app(BackgroundRemover::class)->remove($originalPath);
+
+            $product->forceFill([
+                'image' => $result['path'],
+                'image_original' => $originalPath,
+                'background_removed' => true,
+            ])->save();
+        } catch (Throwable $exception) {
+            report($exception);
         }
     }
 }

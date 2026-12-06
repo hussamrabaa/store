@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\Product;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -22,6 +23,26 @@ class SiteSettingsTest extends TestCase
     {
         $this->get(route('products.index'))->assertOk()->assertSee(__('Site settings'));
         $this->get(route('cart.index'))->assertOk()->assertSee(__('Site settings'));
+    }
+
+    public function test_storefront_desktop_header_renders_theme_and_language_switchers(): void
+    {
+        $product = Product::factory()->create();
+
+        $this->get(route('home'))
+            ->assertOk()
+            ->assertSee(__('Toggle dark mode'))
+            ->assertSee(__('Switch language'));
+
+        $this->get(route('products.index'))
+            ->assertOk()
+            ->assertSee(__('Toggle dark mode'))
+            ->assertSee(__('Switch language'));
+
+        $this->get(route('products.show', $product))
+            ->assertOk()
+            ->assertSee(__('Toggle dark mode'))
+            ->assertSee(__('Switch language'));
     }
 
     public function test_settings_page_renders_full_panel(): void
