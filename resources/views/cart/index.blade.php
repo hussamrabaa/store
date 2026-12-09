@@ -55,7 +55,7 @@
                         </div>
 
                         <ul class="divide-y divide-slate-100 dark:divide-slate-800">
-                            <template x-for="item in $store.cart.items" :key="item.id">
+                            <template x-for="item in $store.cart.items" :key="item.key">
                                 <li data-cart-item class="flex flex-col gap-4 p-5 sm:flex-row sm:items-center">
                                     <div class="flex flex-1 items-center gap-4">
                                         <div class="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-slate-200 bg-slate-50 dark:border-slate-700 dark:bg-slate-800">
@@ -70,19 +70,22 @@
                                         </div>
                                         <div class="min-w-0">
                                             <p class="truncate text-sm font-bold text-slate-900 dark:text-white" x-text="item.name"></p>
+                                            <p x-show="item.size" x-cloak class="mt-0.5 text-xs font-semibold text-slate-500 dark:text-slate-400">
+                                                {{ __('Size') }}: <span x-text="item.size"></span>
+                                            </p>
                                             <p class="mt-1 text-sm text-slate-500 dark:text-slate-400" x-text="$store.cart.money(item.price)"></p>
                                         </div>
                                     </div>
 
                                     <div class="flex items-center justify-between gap-4 sm:justify-end">
                                         <div class="inline-flex items-center rounded-xl border border-slate-200 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-950">
-                                            <button type="button" @click="item.qty <= 1 ? $store.cart.removeAnimated(item.id, $el.closest('[data-cart-item]')) : $store.cart.update(item.id, item.qty - 1)"
+                                            <button type="button" @click="item.qty <= 1 ? $store.cart.removeAnimated(item.key, $el.closest('[data-cart-item]')) : $store.cart.update(item.key, item.qty - 1)"
                                                     class="flex h-11 w-11 items-center justify-center rounded-s-xl text-slate-500 transition hover:bg-slate-50 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white"
                                                     :aria-label="@js(__('Decrease quantity'))">
                                                 <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14" /></svg>
                                             </button>
                                             <input type="text" :value="item.qty" readonly class="h-9 w-10 border-0 bg-transparent p-0 text-center text-sm font-bold text-slate-900 focus:ring-0 dark:text-white" :aria-label="@js(__('Quantity'))">
-                                            <button type="button" @click="$store.cart.update(item.id, item.qty + 1)"
+                                            <button type="button" @click="$store.cart.update(item.key, item.qty + 1)"
                                                     class="flex h-11 w-11 items-center justify-center rounded-e-xl text-slate-500 transition hover:bg-slate-50 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white"
                                                     :aria-label="@js(__('Increase quantity'))">
                                                 <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" /></svg>
@@ -93,7 +96,7 @@
                                             <p class="text-sm font-extrabold text-slate-900 dark:text-white" x-text="$store.cart.money(item.price * item.qty)"></p>
                                         </div>
 
-                                        <button type="button" @click="$store.cart.removeAnimated(item.id, $el.closest('[data-cart-item]'))"
+                                        <button type="button" @click="$store.cart.removeAnimated(item.key, $el.closest('[data-cart-item]'))"
                                                 class="inline-flex h-11 w-11 items-center justify-center rounded-lg text-slate-400 transition hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-500/10 dark:hover:text-rose-400"
                                                 :aria-label="@js(__('Remove item'))">
                                             <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">

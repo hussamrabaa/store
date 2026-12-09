@@ -78,6 +78,13 @@
                                         @if (filled($otherName))
                                             <div class="mt-0.5 text-xs text-slate-400 dark:text-slate-500" dir="{{ app()->getLocale() === 'ar' ? 'ltr' : 'rtl' }}">{{ $otherName }}</div>
                                         @endif
+                                        @if ($product->hasSizes())
+                                            <div class="mt-1 flex flex-wrap gap-1">
+                                                @foreach ($product->availableSizes() as $size)
+                                                    <span class="rounded-md bg-slate-100 px-1.5 py-0.5 text-[10px] font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300">{{ $size }}</span>
+                                                @endforeach
+                                            </div>
+                                        @endif
                                     </td>
                                     <td class="px-6 py-4 text-slate-700 dark:text-slate-300">${{ number_format((float) $product->price, 2) }}</td>
                                     <td class="px-6 py-4">

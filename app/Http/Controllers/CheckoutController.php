@@ -37,22 +37,41 @@ class CheckoutController extends Controller
             'items' => ['required', 'string'],
         ]);
 
+        $invalidSize = null;
+
         $items = collect(json_decode($data['items'], true) ?: [])
             ->filter(fn ($item) => is_array($item) && isset($item['id'], $item['qty']) && (int) $item['qty'] > 0)
-            ->map(function ($item) {
+            ->map(function ($item) use (&$invalidSize) {
                 $product = Product::public()->find($item['id']);
 
                 if (! $product) {
                     return null;
                 }
 
+                $size = filled($item['size'] ?? null)
+                    ? strtoupper(trim((string) $item['size']))
+                    : null;
+
+                if ($product->hasSizes() && ! in_array($size, $product->availableSizes(), true)) {
+                    $invalidSize ??= $product->name;
+
+                    return null;
+                }
+
                 return [
                     'product' => $product,
                     'quantity' => min(999, (int) $item['qty']),
+                    'size' => $product->hasSizes() ? $size : null,
                 ];
             })
             ->filter()
             ->values();
+
+        if ($invalidSize !== null) {
+            return response()->json([
+                'message' => __('Please choose a valid size for :product.', ['product' => $invalidSize]),
+            ], 422);
+        }
 
         if ($items->isEmpty()) {
             return response()->json([
@@ -86,6 +105,7 @@ class CheckoutController extends Controller
                 $order->items()->create([
                     'product_id' => $line['product']->id,
                     'name' => $line['product']->name,
+                    'size' => $line['size'],
                     'price' => $line['product']->price,
                     'quantity' => $line['quantity'],
                 ]);

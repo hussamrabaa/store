@@ -178,7 +178,29 @@
                     </div>
 
                     <!-- Details -->
-                    <div class="animate-fade-up" style="animation-delay: 100ms;" x-data="{ qty: 1, saved: false, added: false }">
+                    <div class="animate-fade-up" style="animation-delay: 100ms;" x-data="{
+                        qty: 1,
+                        saved: false,
+                        added: false,
+                        size: null,
+                        hasSizes: @js($product->hasSizes()),
+                        addToCart() {
+                            if (this.hasSizes && ! this.size) {
+                                return;
+                            }
+
+                            this.$store.cart.add({
+                                id: {{ $product->id }},
+                                name: @js($product->name),
+                                price: {{ (float) $product->price }},
+                                image: @js($product->image ? asset($product->image) : null),
+                                size: this.size,
+                            }, this.qty);
+
+                            this.added = true;
+                            setTimeout(() => this.added = false, 1600);
+                        },
+                    }">
                         <div class="lg:sticky lg:top-24 lg:rounded-3xl lg:border lg:border-slate-200 lg:bg-white lg:p-8 lg:shadow-xl lg:shadow-slate-900/5 dark:lg:border-slate-800 dark:lg:bg-slate-900 dark:lg:shadow-black/40">
                             <span class="inline-flex items-center gap-2 rounded-full border border-indigo-200 bg-indigo-50 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-widest text-indigo-700 dark:border-indigo-500/30 dark:bg-indigo-500/10 dark:text-indigo-300">
                                 <span class="h-1.5 w-1.5 rounded-full bg-indigo-500"></span>
@@ -233,6 +255,24 @@
                                 </div>
                             </div>
 
+                            <div x-show="hasSizes" x-cloak class="mt-6 border-t border-slate-100 pt-6 dark:border-slate-800">
+                                <div class="flex items-center justify-between gap-3">
+                                    <span class="text-sm font-semibold text-slate-900 dark:text-white">{{ __('Size') }}</span>
+                                    <span x-show="! size" class="text-xs font-medium text-rose-600 dark:text-rose-400">{{ __('Choose a size') }}</span>
+                                </div>
+                                <div class="mt-3 flex flex-wrap gap-2">
+                                    @foreach ($product->availableSizes() as $size)
+                                        <button type="button" @click="size = @js($size)"
+                                                :class="size === @js($size) ? 'border-indigo-600 bg-indigo-600 text-white shadow-sm' : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-slate-600'"
+                                                :aria-pressed="size === @js($size)"
+                                                class="inline-flex min-w-12 items-center justify-center rounded-xl border px-4 py-2.5 text-sm font-semibold transition">
+                                            {{ $size }}
+                                        </button>
+                                    @endforeach
+                                </div>
+                                <x-input-error :messages="$errors->get('size')" class="mt-2" />
+                            </div>
+
                             <div class="mt-8 flex flex-col gap-3 border-t border-slate-100 pt-6 dark:border-slate-800 sm:flex-row sm:items-center">
                                 <div class="inline-flex items-center rounded-xl border border-slate-200 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-900">
                                     <button type="button" @click="qty = Math.max(1, qty - 1)"
@@ -253,8 +293,10 @@
                                 <button type="button"
                                         data-cart-add
                                         data-cart-image="{{ $product->image ? asset($product->image) : '' }}"
-                                        @click="$store.cart.add({ id: {{ $product->id }}, name: @js($product->name), price: {{ (float) $product->price }}, image: @js($product->image ? asset($product->image) : null) }, qty); added = true; setTimeout(() => added = false, 1600)"
-                                        class="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 px-6 py-3.5 text-base font-semibold text-white shadow-xl shadow-indigo-600/25 transition hover:-translate-y-0.5 hover:shadow-indigo-600/40">
+                                        @click="addToCart()"
+                                        :disabled="hasSizes && ! size"
+                                        :aria-disabled="hasSizes && ! size"
+                                        class="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 px-6 py-3.5 text-base font-semibold text-white shadow-xl shadow-indigo-600/25 transition hover:-translate-y-0.5 hover:shadow-indigo-600/40 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0">
                                     <svg x-show="!added" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 00-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 00-16.536-1.84M7.5 14.25L5.106 5.272M6 20.25a.75.75 0 11-1.5 0 .75.75 0 011.5 0zm12.75 0a.75.75 0 11-1.5 0 .75.75 0 011.5 0z" />
                                     </svg>

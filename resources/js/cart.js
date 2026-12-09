@@ -2,11 +2,32 @@ import Alpine from 'alpinejs';
 
 const STORAGE_KEY = 'store.cart.v1';
 
+function normalizeSize(size) {
+    return size ? String(size).toUpperCase() : null;
+}
+
+function itemKey(id, size) {
+    return `${id}:${normalizeSize(size) || ''}`;
+}
+
 function readCart() {
     try {
         const raw = localStorage.getItem(STORAGE_KEY);
         const parsed = raw ? JSON.parse(raw) : [];
-        return Array.isArray(parsed) ? parsed : [];
+
+        if (! Array.isArray(parsed)) {
+            return [];
+        }
+
+        return parsed.map((item) => {
+            const size = normalizeSize(item.size);
+
+            return {
+                ...item,
+                size,
+                key: itemKey(item.id, size),
+            };
+        });
     } catch (error) {
         return [];
     }
@@ -57,13 +78,17 @@ document.addEventListener('alpine:init', () => {
 
         add(product, qty = 1) {
             const items = readCart();
-            const existing = items.find((item) => String(item.id) === String(product.id));
+            const size = normalizeSize(product.size);
+            const key = itemKey(product.id, size);
+            const existing = items.find((item) => item.key === key);
 
             if (existing) {
                 existing.qty = Number(existing.qty) + Number(qty);
             } else {
                 items.push({
                     id: product.id,
+                    key,
+                    size,
                     name: product.name,
                     price: Number(product.price),
                     image: product.image || null,
@@ -74,13 +99,13 @@ document.addEventListener('alpine:init', () => {
             persist(items);
         },
 
-        update(id, qty) {
+        update(key, qty) {
             let items = readCart();
             const quantity = Math.max(0, Number(qty));
-            const item = items.find((entry) => String(entry.id) === String(id));
+            const item = items.find((entry) => entry.key === key);
 
             if (quantity === 0) {
-                items = items.filter((entry) => String(entry.id) !== String(id));
+                items = items.filter((entry) => entry.key !== key);
             } else if (item) {
                 item.qty = quantity;
             }
@@ -88,13 +113,13 @@ document.addEventListener('alpine:init', () => {
             persist(items);
         },
 
-        remove(id) {
-            persist(readCart().filter((entry) => String(entry.id) !== String(id)));
+        remove(key) {
+            persist(readCart().filter((entry) => entry.key !== key));
         },
 
-        removeAnimated(id, element) {
+        removeAnimated(key, element) {
             if (!element || prefersReducedMotion()) {
-                this.remove(id);
+                this.remove(key);
 
                 return;
             }
@@ -106,7 +131,7 @@ document.addEventListener('alpine:init', () => {
             element.style.setProperty('--cart-item-height', `${element.offsetHeight}px`);
             element.classList.add('cart-item-leaving');
 
-            window.setTimeout(() => this.remove(id), 300);
+            window.setTimeout(() => this.remove(key), 300);
         },
 
         clear() {

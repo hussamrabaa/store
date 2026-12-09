@@ -95,7 +95,12 @@
                                                         <img src="{{ asset($item->product->image) }}" alt="{{ $item->name }}"
                                                              class="h-12 w-12 rounded-xl bg-white object-contain p-1 ring-1 ring-slate-200 dark:bg-slate-950 dark:ring-slate-700">
                                                     @endif
-                                                    <span class="font-semibold text-slate-900 dark:text-white">{{ $item->name }}</span>
+                                                    <span>
+                                                        <span class="block font-semibold text-slate-900 dark:text-white">{{ $item->name }}</span>
+                                                        @if ($item->size)
+                                                            <span class="block text-xs font-semibold text-slate-500 dark:text-slate-400">{{ __('Size') }}: {{ $item->size }}</span>
+                                                        @endif
+                                                    </span>
                                                 </div>
                                             </td>
                                             <td class="px-6 py-4 text-slate-700 dark:text-slate-300">${{ number_format((float) $item->price, 2) }}</td>

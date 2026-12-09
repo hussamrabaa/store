@@ -41,7 +41,7 @@
         <!-- Items -->
         <div x-show="$store.cart.items.length > 0" x-cloak x-ref="cartList" data-cart-list>
             <ul class="max-h-80 divide-y divide-slate-100 overflow-y-auto dark:divide-slate-800">
-                <template x-for="item in $store.cart.items" :key="item.id">
+                <template x-for="item in $store.cart.items" :key="item.key">
                     <li data-cart-item class="flex items-center gap-3 p-4">
                         <div class="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-slate-200 bg-slate-50 dark:border-slate-700 dark:bg-slate-800">
                             <template x-if="item.image">
@@ -55,13 +55,16 @@
                         </div>
                         <div class="min-w-0 flex-1">
                             <p class="truncate text-sm font-semibold text-slate-900 dark:text-white" x-text="item.name"></p>
+                            <p x-show="item.size" x-cloak class="mt-0.5 text-xs font-semibold text-slate-500 dark:text-slate-400">
+                                {{ __('Size') }}: <span x-text="item.size"></span>
+                            </p>
                             <p class="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
                                 <span x-text="$store.cart.money(item.price)"></span>
                                 <span class="mx-1">×</span>
                                 <span x-text="item.qty"></span>
                             </p>
                         </div>
-                        <button type="button" @click="$store.cart.removeAnimated(item.id, $el.closest('[data-cart-item]'))"
+                        <button type="button" @click="$store.cart.removeAnimated(item.key, $el.closest('[data-cart-item]'))"
                                 class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-slate-400 transition hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-500/10 dark:hover:text-rose-400"
                                 :aria-label="@js(__('Remove item'))">
                             <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">

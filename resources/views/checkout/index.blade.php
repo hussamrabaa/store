@@ -265,7 +265,7 @@
                             <h2 class="text-lg font-bold text-slate-900 dark:text-white">{{ __('Order summary') }}</h2>
 
                             <ul class="mt-5 space-y-4">
-                                <template x-for="item in $store.cart.items" :key="item.id">
+                                <template x-for="item in $store.cart.items" :key="item.key">
                                     <li class="flex items-center gap-3">
                                         <div class="relative flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-slate-200 bg-slate-50 dark:border-slate-700 dark:bg-slate-800">
                                             <template x-if="item.image">
@@ -280,6 +280,9 @@
                                         </div>
                                         <div class="min-w-0 flex-1">
                                             <p class="truncate text-sm font-semibold text-slate-900 dark:text-white" x-text="item.name"></p>
+                                            <p x-show="item.size" x-cloak class="text-xs font-semibold text-slate-500 dark:text-slate-400">
+                                                {{ __('Size') }}: <span x-text="item.size"></span>
+                                            </p>
                                             <p class="text-xs text-slate-500 dark:text-slate-400" x-text="$store.cart.money(item.price) + ' × ' + item.qty"></p>
                                         </div>
                                         <p class="text-sm font-bold text-slate-900 dark:text-white" x-text="$store.cart.money(item.price * item.qty)"></p>

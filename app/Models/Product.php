@@ -24,6 +24,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
     'background_image',
     'user_id',
     'status',
+    'sizes',
 ])]
 class Product extends Model
 {
@@ -55,6 +56,13 @@ class Product extends Model
     ];
 
     /**
+     * The standard sizes a product can be sold in.
+     *
+     * @var array<int, string>
+     */
+    public const STANDARD_SIZES = ['XS', 'S', 'M', 'L', 'XL', 'XXL', '3XL'];
+
+    /**
      * Get the attributes that should be cast.
      *
      * @return array<string, string>
@@ -64,6 +72,7 @@ class Product extends Model
         return [
             'price' => 'decimal:2',
             'background_removed' => 'boolean',
+            'sizes' => 'array',
         ];
     }
 
@@ -138,5 +147,42 @@ class Product extends Model
             self::STATUS_DRAFT => 'bg-amber-100 text-amber-800 ring-amber-600/20 dark:bg-amber-400/20 dark:text-amber-300 dark:ring-amber-400/30',
             default => 'bg-slate-100 text-slate-800 ring-slate-600/20 dark:bg-slate-400/20 dark:text-slate-300 dark:ring-slate-400/30',
         };
+    }
+
+    /**
+     * Determine whether the product must be sold with a chosen size.
+     */
+    public function hasSizes(): bool
+    {
+        return filled($this->availableSizes());
+    }
+
+    /**
+     * Get the product sizes in the standard display order.
+     *
+     * @return array<int, string>
+     */
+    public function availableSizes(): array
+    {
+        return self::normalizeSizes($this->sizes ?? []);
+    }
+
+    /**
+     * Keep only known sizes, remove duplicates, and sort them in standard order.
+     *
+     * @param  array<int, string>  $sizes
+     * @return array<int, string>
+     */
+    public static function normalizeSizes(array $sizes): array
+    {
+        $sizes = array_map(
+            fn ($size): string => strtoupper(trim((string) $size)),
+            $sizes,
+        );
+
+        return array_values(array_filter(
+            self::STANDARD_SIZES,
+            fn (string $size): bool => in_array($size, $sizes, true),
+        ));
     }
 }

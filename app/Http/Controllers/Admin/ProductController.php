@@ -34,6 +34,7 @@ class ProductController extends Controller
         $data = $translator->translateProduct($data);
         $data = $this->withImage($request, $data);
         $data = $this->withBackground($request, $data);
+        $data = $this->withSizes($data);
         $data['user_id'] = $request->user()->id;
 
         Product::create($data);
@@ -67,6 +68,7 @@ class ProductController extends Controller
         $data = $translator->translateProduct($data, $overwriteArabic, $overwriteEnglish);
         $data = $this->withImage($request, $data, $product);
         $data = $this->withBackground($request, $data, $product);
+        $data = $this->withSizes($data);
 
         $product->update($data);
 
@@ -217,6 +219,21 @@ class ProductController extends Controller
         return $data;
     }
 
+    /**
+     * Normalize the selected sizes and clear the field when none are chosen.
+     *
+     * @param  array<string, mixed>  $data
+     * @return array<string, mixed>
+     */
+    private function withSizes(array $data): array
+    {
+        $sizes = Product::normalizeSizes($data['sizes'] ?? []);
+
+        $data['sizes'] = $sizes ?: null;
+
+        return $data;
+    }
+
     private function deleteStoredFiles(Product $product): void
     {
         $paths = array_unique(array_filter([
@@ -242,6 +259,8 @@ class ProductController extends Controller
             'description_ar' => ['nullable', 'string', 'required_without:description_en'],
             'price' => ['required', 'numeric', 'min:0'],
             'status' => ['required', Rule::in(array_keys(Product::STATUSES))],
+            'sizes' => ['nullable', 'array'],
+            'sizes.*' => ['string', Rule::in(Product::STANDARD_SIZES)],
             'image' => [$imageRequired ? 'required' : 'nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
             'image_original' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
             'background_removed' => ['sometimes', 'boolean'],

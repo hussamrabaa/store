@@ -31,6 +31,18 @@ class ProductFactory extends Factory
     }
 
     /**
+     * Indicate the sizes the product is available in.
+     *
+     * @param  array<int, string>  $sizes
+     */
+    public function sizes(array $sizes = ['S', 'M', 'L']): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'sizes' => Product::normalizeSizes($sizes),
+        ]);
+    }
+
+    /**
      * Indicate that the product is a draft.
      */
     public function draft(): static

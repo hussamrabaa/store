@@ -136,6 +136,31 @@
             <x-input-error :messages="$errors->get('status')" class="mt-2" />
         </div>
 
+        <div class="space-y-3 rounded-xl border border-slate-200 p-5 dark:border-slate-800 sm:col-span-2">
+            <div>
+                <x-input-label :value="__('Sizes')" />
+                <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">{{ __('Choose the sizes this product is available in. Leave every size unchecked if the product has no sizes.') }}</p>
+            </div>
+
+            @php
+                $selectedSizes = (array) old('sizes', $product->sizes ?? []);
+                $sizeErrors = collect($errors->getMessages())
+                    ->filter(fn ($messages, $key): bool => $key === 'sizes' || str_starts_with((string) $key, 'sizes.'))
+                    ->flatten()
+                    ->all();
+            @endphp
+
+            <div class="flex flex-wrap gap-2">
+                @foreach (\App\Models\Product::STANDARD_SIZES as $size)
+                    <label class="cursor-pointer">
+                        <input type="checkbox" name="sizes[]" value="{{ $size }}" class="peer sr-only" @checked(in_array($size, $selectedSizes, true))>
+                        <span class="inline-flex min-w-12 items-center justify-center rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:border-slate-300 peer-checked:border-indigo-500 peer-checked:bg-indigo-50 peer-checked:text-indigo-700 peer-focus-visible:ring-2 peer-focus-visible:ring-indigo-500 dark:border-slate-700 dark:text-slate-300 dark:hover:border-slate-600 dark:peer-checked:bg-indigo-500/10 dark:peer-checked:text-indigo-300">{{ $size }}</span>
+                    </label>
+                @endforeach
+            </div>
+            <x-input-error :messages="$sizeErrors" class="mt-2" />
+        </div>
+
         <div class="space-y-5 rounded-xl border border-slate-200 p-5 dark:border-slate-800 sm:col-span-2">
             <div class="flex flex-wrap items-start justify-between gap-3">
                 <div>

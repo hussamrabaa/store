@@ -67,6 +67,9 @@
                                                     @endif
                                                     <div>
                                                         <p class="font-semibold text-slate-900 dark:text-white">{{ $item->name }}</p>
+                                                        @if ($item->size)
+                                                            <p class="text-xs font-semibold text-slate-500 dark:text-slate-400">{{ __('Size') }}: {{ $item->size }}</p>
+                                                        @endif
                                                         @if ($item->product)
                                                             <a href="{{ route('products.show', $item->product) }}" target="_blank" rel="noopener"
                                                                class="text-xs font-medium text-indigo-600 transition hover:text-indigo-500 dark:text-indigo-400">{{ __('View product') }}</a>

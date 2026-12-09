@@ -437,5 +437,11 @@
     "The processed image is too large. Try a smaller photo.": "الصورة المعالجة كبيرة جدًا. جرّب صورة أصغر.",
     "Could not process this image in the browser.": "تعذّرت معالجة هذه الصورة في المتصفح.",
     "Your browser cannot apply the processed image automatically. The original will be uploaded.": "لا يمكن لمتصفحك تطبيق الصورة المعالجة تلقائيًا. ستُرفع الصورة الأصلية.",
-    "Could not read that color.": "تعذّرت قراءة هذا اللون."
+    "Could not read that color.": "تعذّرت قراءة هذا اللون.",
+    "Sizes": "المقاسات",
+    "Size": "المقاس",
+    "Select size": "اختر المقاس",
+    "Choose a size": "اختر مقاسًا",
+    "Choose the sizes this product is available in. Leave every size unchecked if the product has no sizes.": "اختر المقاسات المتاحة لهذا المنتج. اترك كل المقاسات غير محددة إذا كان المنتج بدون مقاسات.",
+    "Please choose a valid size for :product.": "يرجى اختيار مقاس صالح لـ :product."
 }
