@@ -72,17 +72,17 @@ export function initBackgroundScene(selector = '#bg-scene') {
 
     const applyTheme = () => {
         if (isDark()) {
-            pointsMaterial.color.set('#e2c48d');
-            pointsMaterial.opacity = 0.7;
+            pointsMaterial.color.set('#818cf8');
+            pointsMaterial.opacity = 0.9;
             pointsMaterial.blending = THREE.AdditiveBlending;
-            meshMaterial.color.set('#c4a468');
-            meshMaterial.opacity = 0.16;
+            meshMaterial.color.set('#38bdf8');
+            meshMaterial.opacity = 0.22;
             meshMaterial.blending = THREE.AdditiveBlending;
         } else {
-            pointsMaterial.color.set('#d97706');
+            pointsMaterial.color.set('#6366f1');
             pointsMaterial.opacity = 0.55;
             pointsMaterial.blending = THREE.NormalBlending;
-            meshMaterial.color.set('#b45309');
+            meshMaterial.color.set('#7c3aed');
             meshMaterial.opacity = 0.13;
             meshMaterial.blending = THREE.NormalBlending;
         }

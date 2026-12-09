@@ -1,9 +1,6 @@
-@props(['align' => 'right', 'width' => '48', 'variant' => 'default', 'contentClasses' => null])
+@props(['align' => 'right', 'width' => '48', 'contentClasses' => 'py-1.5 bg-white dark:bg-slate-900'])
 
 @php
-$contentClasses = $contentClasses ?? ($variant === 'storefront' ? 'py-1.5 bg-white dark:bg-coal-900' : 'py-1.5 bg-white dark:bg-slate-900');
-$ringClasses = $variant === 'storefront' ? 'dark:ring-coal-700' : 'dark:ring-slate-700';
-
 $alignmentClasses = match ($align) {
     'left' => 'ltr:origin-top-left rtl:origin-top-right start-0',
     'top' => 'origin-top',
@@ -31,7 +28,7 @@ $width = match ($width) {
             class="absolute z-50 mt-2 {{ $width }} rounded-xl shadow-xl shadow-slate-900/10 dark:shadow-black/40 {{ $alignmentClasses }}"
             style="display: none;"
             @click="open = false">
-        <div class="overflow-hidden rounded-xl ring-1 ring-slate-200 {{ $ringClasses }} {{ $contentClasses }}">
+        <div class="overflow-hidden rounded-xl ring-1 ring-slate-200 dark:ring-slate-700 {{ $contentClasses }}">
             {{ $content }}
         </div>
     </div>

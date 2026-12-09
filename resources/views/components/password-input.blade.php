@@ -1,15 +1,4 @@
-@props(['disabled' => false, 'variant' => 'default'])
-
-@php
-    $focus = $variant === 'storefront'
-        ? 'focus:border-brand-500 focus:ring-brand-500 dark:focus:border-champagne-400 dark:focus:ring-champagne-400'
-        : 'focus:border-indigo-500 focus:ring-indigo-500';
-    $surface = $variant === 'storefront'
-        ? 'dark:border-coal-700 dark:bg-coal-900 dark:text-coal-100 dark:placeholder-coal-500'
-        : 'dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:placeholder-slate-500';
-    $buttonFocus = $variant === 'storefront' ? 'focus-visible:ring-brand-500' : 'focus-visible:ring-indigo-500';
-    $buttonHover = $variant === 'storefront' ? 'dark:hover:text-coal-300' : 'dark:hover:text-slate-300';
-@endphp
+@props(['disabled' => false])
 
 <div
     class="relative min-w-0"
@@ -22,7 +11,7 @@
     <input
         x-bind:type="showPassword ? 'text' : 'password'"
         @disabled($disabled)
-        {{ $attributes->except('type')->merge(['class' => "block w-full min-w-0 min-h-[44px] border-slate-300 $surface bg-white text-slate-900 placeholder-slate-400 $focus rounded-xl shadow-sm pe-14"]) }}
+        {{ $attributes->except('type')->merge(['class' => 'block w-full min-w-0 min-h-[44px] border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:border-indigo-500 focus:ring-indigo-500 rounded-xl shadow-sm pe-14']) }}
     >
 
     <button
@@ -31,7 +20,7 @@
         :aria-pressed="showPassword"
         :aria-label="showPassword ? hidePasswordLabel : showPasswordLabel"
         style="touch-action: manipulation;"
-        class="absolute inset-y-0 end-0 inline-flex min-h-[44px] min-w-[44px] items-center justify-center px-3 text-slate-400 transition hover:text-slate-600 focus-visible:outline-none focus-visible:ring-2 {{ $buttonFocus }} {{ $buttonHover }}"
+        class="absolute inset-y-0 end-0 inline-flex min-h-[44px] min-w-[44px] items-center justify-center px-3 text-slate-400 transition hover:text-slate-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 dark:hover:text-slate-300"
     >
         {{-- Eye --}}
         <svg x-show="! showPassword" x-cloak class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
