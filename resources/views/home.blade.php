@@ -126,7 +126,7 @@
         <main class="flex-1">
             <!-- Hero -->
             <section id="home" class="mesh relative overflow-hidden">
-                <div class="mx-auto grid max-w-7xl items-center gap-12 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:gap-8 lg:px-8 lg:py-24">
+                <div class="mx-auto grid max-w-7xl items-center gap-10 px-4 py-12 sm:gap-12 sm:px-6 sm:py-16 lg:grid-cols-2 lg:gap-8 lg:px-8 lg:py-24">
                     <div class="animate-fade-up">
                         <span class="inline-flex items-center gap-2 rounded-full border border-indigo-200 bg-white/70 px-3.5 py-1.5 text-xs font-semibold text-indigo-700 shadow-sm backdrop-blur dark:border-indigo-500/30 dark:bg-slate-900/70 dark:text-indigo-300">
                             <span class="relative flex h-2 w-2">
@@ -157,20 +157,20 @@
                             </a>
                         </div>
 
-                        <dl class="mt-12 grid max-w-md grid-cols-1 gap-6 sm:grid-cols-3">
+                        <dl class="mt-10 grid max-w-md grid-cols-3 gap-3 border-t border-slate-200/70 pt-6 sm:mt-12 sm:gap-6 sm:border-0 sm:pt-0 dark:border-slate-800/70">
                             <div>
-                                <dt class="text-sm text-slate-500 dark:text-slate-400">{{ __('Happy customers') }}</dt>
-                                <dd class="mt-1 text-2xl font-extrabold text-slate-900 dark:text-white">12k+</dd>
+                                <dt class="text-xs text-slate-500 sm:text-sm dark:text-slate-400">{{ __('Happy customers') }}</dt>
+                                <dd class="mt-1 text-xl font-extrabold text-slate-900 sm:text-2xl dark:text-white">12k+</dd>
                             </div>
                             <div>
-                                <dt class="text-sm text-slate-500 dark:text-slate-400">{{ __('Products') }}</dt>
-                                <dd class="mt-1 text-2xl font-extrabold text-slate-900 dark:text-white">{{ $productCount ?: '150' }}+</dd>
+                                <dt class="text-xs text-slate-500 sm:text-sm dark:text-slate-400">{{ __('Products') }}</dt>
+                                <dd class="mt-1 text-xl font-extrabold text-slate-900 sm:text-2xl dark:text-white">{{ $productCount ?: '150' }}+</dd>
                             </div>
                             <div>
-                                <dt class="text-sm text-slate-500 dark:text-slate-400">{{ __('Avg. rating') }}</dt>
-                                <dd class="mt-1 flex items-center gap-1 text-2xl font-extrabold text-slate-900 dark:text-white">
+                                <dt class="text-xs text-slate-500 sm:text-sm dark:text-slate-400">{{ __('Avg. rating') }}</dt>
+                                <dd class="mt-1 flex items-center gap-1 text-xl font-extrabold text-slate-900 sm:text-2xl dark:text-white">
                                     4.9
-                                    <svg class="h-5 w-5 text-amber-400" viewBox="0 0 20 20" fill="currentColor">
+                                    <svg class="h-4 w-4 text-amber-400 sm:h-5 sm:w-5" viewBox="0 0 20 20" fill="currentColor">
                                         <path fill-rule="evenodd" d="M10.868 2.884c-.321-.772-1.415-.772-1.736 0l-1.83 4.401-4.753.381c-.833.067-1.171 1.107-.536 1.651l3.62 3.102-1.106 4.637c-.194.813.691 1.456 1.405 1.02L10 15.591l4.069 2.485c.713.436 1.598-.207 1.404-1.02l-1.106-4.637 3.62-3.102c.635-.544.297-1.584-.536-1.65l-4.752-.382-1.831-4.401z" clip-rule="evenodd" />
                                     </svg>
                                 </dd>
@@ -183,30 +183,30 @@
                             <div class="absolute -inset-4 rounded-[2rem] bg-gradient-to-tr from-indigo-500/20 via-violet-500/10 to-sky-400/20 blur-2xl"></div>
                             <div class="relative overflow-hidden rounded-[1.75rem] border border-white/60 bg-white p-2 shadow-2xl shadow-slate-900/10 dark:border-slate-800 dark:bg-slate-900 dark:shadow-black/40">
                                 <img src="{{ asset('images/hero-img.png') }}" alt="{{ __('Featured collection') }}"
-                                     class="h-[26rem] w-full rounded-[1.35rem] object-cover sm:h-[30rem]">
+                                     class="h-[22rem] w-full rounded-[1.35rem] object-cover sm:h-[30rem]">
                             </div>
 
-                            <div class="float-slow absolute -left-4 top-8 flex items-center gap-3 rounded-2xl border border-white/70 bg-white/90 p-3 pe-4 shadow-xl backdrop-blur dark:border-slate-700 dark:bg-slate-900/90 sm:-left-8">
-                                <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-100 text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-400">
-                                    <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                            <div class="float-slow absolute start-2 top-3 flex items-center gap-2 rounded-xl border border-white/70 bg-white/90 p-2 pe-3 shadow-xl backdrop-blur dark:border-slate-700 dark:bg-slate-900/90 sm:-start-8 sm:top-8 sm:gap-3 sm:rounded-2xl sm:p-3 sm:pe-4">
+                                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-100 text-emerald-600 sm:h-10 sm:w-10 sm:rounded-xl dark:bg-emerald-500/15 dark:text-emerald-400">
+                                    <svg class="h-4 w-4 sm:h-5 sm:w-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12" />
                                     </svg>
                                 </span>
                                 <div>
-                                    <p class="text-sm font-bold text-slate-900 dark:text-white">{{ __('Free shipping') }}</p>
-                                    <p class="text-xs text-slate-500 dark:text-slate-400">{{ __('On orders over $50') }}</p>
+                                    <p class="text-xs font-bold text-slate-900 sm:text-sm dark:text-white">{{ __('Free shipping') }}</p>
+                                    <p class="text-[10px] text-slate-500 sm:text-xs dark:text-slate-400">{{ __('On orders over $50') }}</p>
                                 </div>
                             </div>
 
-                            <div class="float-slower absolute -right-3 bottom-10 flex items-center gap-3 rounded-2xl border border-white/70 bg-white/90 p-3 pe-4 shadow-xl backdrop-blur dark:border-slate-700 dark:bg-slate-900/90 sm:-right-6">
-                                <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-100 text-indigo-600 dark:bg-indigo-500/15 dark:text-indigo-400">
-                                    <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                            <div class="float-slower absolute end-2 bottom-3 flex items-center gap-2 rounded-xl border border-white/70 bg-white/90 p-2 pe-3 shadow-xl backdrop-blur dark:border-slate-700 dark:bg-slate-900/90 sm:-end-6 sm:bottom-10 sm:gap-3 sm:rounded-2xl sm:p-3 sm:pe-4">
+                                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-100 text-indigo-600 sm:h-10 sm:w-10 sm:rounded-xl dark:bg-indigo-500/15 dark:text-indigo-400">
+                                    <svg class="h-4 w-4 sm:h-5 sm:w-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                                     </svg>
                                 </span>
                                 <div>
-                                    <p class="text-sm font-bold text-slate-900 dark:text-white">{{ __('Quality assured') }}</p>
-                                    <p class="text-xs text-slate-500 dark:text-slate-400">{{ __('30-day returns') }}</p>
+                                    <p class="text-xs font-bold text-slate-900 sm:text-sm dark:text-white">{{ __('Quality assured') }}</p>
+                                    <p class="text-[10px] text-slate-500 sm:text-xs dark:text-slate-400">{{ __('30-day returns') }}</p>
                                 </div>
                             </div>
                         </div>
@@ -215,7 +215,7 @@
             </section>
 
             <!-- Features -->
-            <section id="services" class="border-t border-slate-100 bg-white/80 py-16 dark:border-slate-800 dark:bg-slate-950/80 sm:py-24">
+            <section id="services" class="border-t border-slate-100 bg-white/80 py-14 dark:border-slate-800 dark:bg-slate-950/80 sm:py-24">
                 <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                     <div class="mx-auto max-w-2xl text-center">
                         <span class="text-sm font-semibold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">{{ __('Why choose us') }}</span>
@@ -223,7 +223,7 @@
                         <p class="mt-4 text-lg text-slate-600 dark:text-slate-400">{{ __('Everything we do is designed to make shopping simple, reliable, and genuinely enjoyable.') }}</p>
                     </div>
 
-                    <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+                    <div class="mt-10 grid gap-6 sm:mt-14 sm:grid-cols-2 lg:grid-cols-4">
                         @php
                             $features = [
                                 ['title' => __('Fast delivery'), 'desc' => __('Orders ship within 24 hours, straight to your door.'), 'icon' => 'M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12', 'color' => 'from-sky-500 to-indigo-500', 'bg' => 'bg-sky-50 text-sky-600 dark:bg-sky-500/15 dark:text-sky-400'],
@@ -234,7 +234,7 @@
                         @endphp
 
                         @foreach ($features as $feature)
-                            <div class="group relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-transparent hover:shadow-xl dark:border-slate-800 dark:bg-slate-900 dark:hover:shadow-black/40">
+                            <div class="group relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-transparent hover:shadow-xl sm:p-6 dark:border-slate-800 dark:bg-slate-900 dark:hover:shadow-black/40">
                                 <div class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r {{ $feature['color'] }} opacity-0 transition group-hover:opacity-100"></div>
                                 <span class="flex h-12 w-12 items-center justify-center rounded-xl {{ $feature['bg'] }}">
                                     <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
@@ -250,7 +250,7 @@
             </section>
 
             <!-- Products -->
-            <section id="products" class="bg-slate-50/80 py-16 dark:bg-slate-900/80 sm:py-24">
+            <section id="products" class="bg-slate-50/80 py-14 dark:bg-slate-900/80 sm:py-24">
                 <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8" x-data="productSlider">
                     <div class="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
                         <div>
@@ -279,16 +279,16 @@
                             <p class="mt-2 max-w-sm text-slate-600 dark:text-slate-400">{{ __('Our collection is being prepared. Please check back soon for new arrivals.') }}</p>
                         </div>
                     @else
-                        <div class="relative mt-14">
+                        <div class="relative mt-10 sm:mt-14">
                             <div x-ref="viewport" class="product-slider-track flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth py-3">
                                 @foreach ($products as $product)
-                                    <div class="shrink-0 basis-full snap-start sm:basis-[calc(50%_-_0.75rem)] lg:basis-[calc(33.333%_-_1rem)]">
+                                    <div class="shrink-0 basis-[85%] snap-start sm:basis-[calc(50%_-_0.75rem)] lg:basis-[calc(33.333%_-_1rem)]">
                                         <x-product-card :product="$product" class="h-full" />
                                     </div>
                                 @endforeach
                             </div>
 
-                            <div x-show="overflow" x-cloak class="pointer-events-none absolute inset-y-0 start-2 flex items-center">
+                            <div x-show="overflow" x-cloak class="pointer-events-none absolute inset-y-0 start-2 hidden items-center sm:flex">
                                 <button type="button" @click="go(-1)" :disabled="!canPrev" aria-label="{{ __('Previous products') }}"
                                         class="pointer-events-auto inline-flex h-11 w-11 items-center justify-center rounded-full border border-slate-200 bg-white/95 text-slate-700 shadow-xl backdrop-blur transition hover:bg-white hover:text-indigo-600 disabled:cursor-not-allowed disabled:opacity-40 dark:border-slate-700 dark:bg-slate-800/95 dark:text-slate-200 dark:hover:bg-slate-800 dark:hover:text-indigo-300">
                                     <svg class="h-5 w-5 rtl:rotate-180" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
@@ -297,7 +297,7 @@
                                 </button>
                             </div>
 
-                            <div x-show="overflow" x-cloak class="pointer-events-none absolute inset-y-0 end-2 flex items-center">
+                            <div x-show="overflow" x-cloak class="pointer-events-none absolute inset-y-0 end-2 hidden items-center sm:flex">
                                 <button type="button" @click="go(1)" :disabled="!canNext" aria-label="{{ __('Next products') }}"
                                         class="pointer-events-auto inline-flex h-11 w-11 items-center justify-center rounded-full border border-slate-200 bg-white/95 text-slate-700 shadow-xl backdrop-blur transition hover:bg-white hover:text-indigo-600 disabled:cursor-not-allowed disabled:opacity-40 dark:border-slate-700 dark:bg-slate-800/95 dark:text-slate-200 dark:hover:bg-slate-800 dark:hover:text-indigo-300">
                                     <svg class="h-5 w-5 rtl:rotate-180" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
@@ -311,9 +311,9 @@
             </section>
 
             <!-- Contact -->
-            <section id="contact" class="bg-white/80 py-16 dark:bg-slate-950/80 sm:py-24">
+            <section id="contact" class="bg-white/80 py-14 dark:bg-slate-950/80 sm:py-24">
                 <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-                    <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-indigo-600 via-violet-600 to-fuchsia-600 px-6 py-16 text-center shadow-2xl shadow-indigo-600/25 sm:px-16">
+                    <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-indigo-600 via-violet-600 to-fuchsia-600 px-6 py-12 text-center shadow-2xl shadow-indigo-600/25 sm:px-16 sm:py-16">
                         <div class="pointer-events-none absolute -left-16 -top-16 h-64 w-64 rounded-full bg-white/10 blur-2xl"></div>
                         <div class="pointer-events-none absolute -bottom-24 -right-10 h-72 w-72 rounded-full bg-white/10 blur-2xl"></div>
                         <div class="relative">
@@ -352,7 +352,7 @@
                         <p class="mt-4 text-sm leading-relaxed text-slate-600 dark:text-slate-400">{{ __('Quality essentials, thoughtfully designed and delivered with care.') }}</p>
                     </div>
 
-                    <div class="flex flex-wrap gap-x-12 gap-y-6">
+                    <div class="flex flex-wrap gap-x-8 gap-y-6 sm:gap-x-12">
                         <div>
                             <h4 class="text-sm font-semibold text-slate-900 dark:text-white">{{ __('Shop') }}</h4>
                             <ul class="mt-3 space-y-2 text-sm text-slate-600 dark:text-slate-400">
