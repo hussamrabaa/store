@@ -10,7 +10,15 @@ class ProductController extends Controller
     {
         $products = Product::public()->latest()->get();
 
-        return view('products.index', compact('products'));
+        $stats = [
+            'count' => $products->count(),
+            'minPrice' => $products->min('price'),
+            'maxPrice' => $products->max('price'),
+            'averagePrice' => $products->avg('price'),
+            'newest' => $products->first()?->created_at,
+        ];
+
+        return view('products.index', compact('products', 'stats'));
     }
 
     public function show(Product $product)

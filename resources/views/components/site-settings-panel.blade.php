@@ -1,16 +1,16 @@
 {{-- Body of the site-settings panel. Expects to live inside x-data="siteSettings". --}}
 @php
     $currentLocale = app()->getLocale();
-    $activeClass = 'bg-indigo-600 text-white shadow-sm shadow-indigo-600/20';
-    $inactiveClass = 'bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700';
+    $activeClass = 'bg-brand-700 text-white shadow-sm shadow-brand-700/20';
+    $inactiveClass = 'bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-coal-800 dark:text-coal-300 dark:hover:bg-coal-700';
 @endphp
 
 <div class="w-full px-4 py-3">
-    <p class="mb-3 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">{{ __('Site settings') }}</p>
+    <p class="mb-3 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-coal-400">{{ __('Site settings') }}</p>
 
     {{-- Appearance --}}
     <div class="mb-4">
-        <p class="mb-1.5 text-sm font-semibold text-slate-900 dark:text-white">{{ __('Appearance') }}</p>
+        <p class="mb-1.5 text-sm font-semibold text-slate-900 dark:text-coal-50">{{ __('Appearance') }}</p>
         <div class="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
             <button type="button"
                     @click="setTheme('light')"
@@ -33,7 +33,7 @@
 
     {{-- Language --}}
     <div class="mb-4">
-        <p class="mb-1.5 text-sm font-semibold text-slate-900 dark:text-white">{{ __('Language') }}</p>
+        <p class="mb-1.5 text-sm font-semibold text-slate-900 dark:text-coal-50">{{ __('Language') }}</p>
         <div class="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
             <a href="{{ route('locale.switch', 'en') }}"
                :aria-pressed="{{ $currentLocale === 'en' ? 'true' : 'false' }}"
@@ -45,11 +45,11 @@
     </div>
 
     {{-- Effects: device tilt (always shown; works on phones) --}}
-    <div class="mb-1 rounded-lg bg-slate-50 p-3 dark:bg-slate-800/50">
+    <div class="mb-1 rounded-lg bg-slate-50 p-3 dark:bg-coal-800/50">
         <div class="flex items-center justify-between gap-3">
             <div class="min-w-0">
-                <p class="text-sm font-semibold text-slate-900 dark:text-white">{{ __('Tilt effect') }}</p>
-                <p class="text-xs text-slate-500 dark:text-slate-400">{{ __('Tilt your phone to move the background.') }}</p>
+                <p class="text-sm font-semibold text-slate-900 dark:text-coal-50">{{ __('Tilt effect') }}</p>
+                <p class="text-xs text-slate-500 dark:text-coal-400">{{ __('Tilt your phone to move the background.') }}</p>
             </div>
             <button type="button"
                     role="switch"
@@ -58,7 +58,7 @@
                     :aria-label="@js(__('Tilt effect'))"
                     style="touch-action: manipulation;"
                     class="relative inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center">
-                <span :class="tilt ? 'bg-indigo-600' : 'bg-slate-300 dark:bg-slate-600'"
+                <span :class="tilt ? 'bg-brand-700' : 'bg-slate-300 dark:bg-coal-600'"
                       class="relative h-6 w-11 rounded-full transition">
                     <span class="absolute top-0.5 start-0.5 h-5 w-5 rounded-full bg-white shadow transition"
                           :class="tilt ? 'translate-x-5 rtl:-translate-x-5' : 'translate-x-0'"></span>
